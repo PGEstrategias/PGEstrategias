@@ -99,6 +99,7 @@
   .ancho { grid-column: 1 / -1; }
 
   /* Formulario */
+  form[hidden] { display: none; }
   form { display: grid; gap: 14px; margin-top: 28px; text-align: left; }
   .campo label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--suave); }
   .campo input, .campo select { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 14px; font: inherit; font-size: 16px; color: var(--marfil); background: var(--noche-2); border: 1px solid var(--linea); }
@@ -220,7 +221,6 @@
         <div class="campo"><label for="f-asiste">¿Asistirás?</label>
           <select id="f-asiste" name="asiste"><option>Sí, ahí estaré</option><option>No podré asistir</option></select>
         </div>
-        <div class="campo"><label for="f-alimentos">Restricciones alimenticias o alergias (opcional)</label><input id="f-alimentos" name="alimentos" maxlength="70"></div>
         <input type="text" name="sitio" id="f-sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn btn-oro" type="submit" id="f-enviar">Confirmar asistencia</button>
         <p class="error" id="f-error" role="alert" hidden></p>
@@ -301,13 +301,12 @@
       var partes = [];
       partes.push(asiste ? "Asiste" : "NO asiste");
       if (form.area.value.trim()) partes.push("Área: " + form.area.value.trim());
-      if (form.alimentos.value.trim()) partes.push("Alimentos: " + form.alimentos.value.trim());
       btn.setAttribute("aria-disabled", "true");
       btn.textContent = "Enviando…";
       fetch("/api/xv-rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ evento: EVENTO, nombre: nombre, personas: asiste ? 1 : 0, mensaje: partes.join(" · "), sitio: document.getElementById("f-sitio").value })
+        body: JSON.stringify({ evento: EVENTO, nombre: nombre, area: form.area.value.trim(), asiste: asiste ? "Sí" : "No", personas: 1, mensaje: partes.join(" · "), sitio: document.getElementById("f-sitio").value })
       })
         .then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (res) {

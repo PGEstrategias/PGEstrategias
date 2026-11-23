@@ -55,6 +55,9 @@ export async function POST(req: Request) {
   const nombre = limpiar(body.nombre, 120);
   const personas = Math.max(1, Math.min(20, Number(body.personas) || 1));
   const mensaje = limpiar(body.mensaje, 140);
+  /* Campos de invitaciones corporativas (columnas propias en su hoja). */
+  const area = limpiar(body.area, 60);
+  const asiste = limpiar(body.asiste, 10);
   const acompanantes = (Array.isArray(body.acompanantes) ? body.acompanantes : [])
     .slice(0, 19)
     .map((n) => limpiar(n, 80))
@@ -73,7 +76,7 @@ export async function POST(req: Request) {
     const r = await fetch(URL_HOJA, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ token: TOKEN, nombre, personas, acompanantes, mensaje }),
+      body: JSON.stringify({ token: TOKEN, nombre, personas, acompanantes, mensaje, area, asiste }),
       redirect: "follow",
       cache: "no-store",
     });
