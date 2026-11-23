@@ -9,9 +9,9 @@
 <meta name="description" content="Jueves 3 de diciembre de 2026 · Salón Jardín Ex Hacienda San Bartolo. Confirma tu asistencia.">
 <meta property="og:title" content="Fiesta de Fin de Año 2026 · Fármacos Continentales">
 <meta property="og:description" content="Jueves 3 de diciembre · Ex Hacienda San Bartolo. Confirma tu asistencia.">
-<meta property="og:image" content="/fiestafarmacos/logo.png">
+<meta property="og:image" content="/farmacoscontinentales/logo.png">
 <meta property="og:locale" content="es_MX">
-<link rel="icon" href="/fiestafarmacos/logo.png">
+<link rel="icon" href="/farmacoscontinentales/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -127,7 +127,7 @@
 <!-- Sobre de apertura -->
 <div class="sobre-fondo" id="sobre">
   <button type="button" class="sobre-btn" id="abrir" aria-label="Abrir invitación">
-    <img class="sobre-sello" src="/fiestafarmacos/logo.png" alt="" width="700" height="699">
+    <img class="sobre-sello" src="/farmacoscontinentales/logo.png" alt="" width="700" height="699">
     <span class="sobre-txt">Tienes una invitación</span>
     <span class="toca">Toca para abrir</span>
   </button>
@@ -138,7 +138,7 @@
   <section class="hero">
     <div class="destellos" id="destellos" aria-hidden="true"></div>
     <div class="wrap">
-      <img class="hero-logo" src="/fiestafarmacos/logo.png" alt="Fármacos Continentales · Por tu salud y la de tu familia" width="700" height="699">
+      <img class="hero-logo" src="/farmacoscontinentales/logo.png" alt="Fármacos Continentales · Por tu salud y la de tu familia" width="700" height="699">
       <p class="empresa">Fármacos Continentales te invita a su</p>
       <p class="script">Fiesta de</p>
       <h1 class="evento"><span class="oro">Fin de Año</span></h1>
@@ -191,10 +191,16 @@
           <h3>Tu pase</h3>
           <p>Invitación individual, sin acompañante.</p>
         </div>
-        <div class="tarjeta ancho reveal">
+        <div class="tarjeta reveal">
           <span class="ic" aria-hidden="true">🚗</span>
           <h3>Estacionamiento</h3>
           <p>La sede cuenta con estacionamiento para los invitados.</p>
+        </div>
+        <div class="tarjeta reveal">
+          <span class="ic" aria-hidden="true">💬</span>
+          <h3>Dudas</h3>
+          <p>Escríbenos por WhatsApp al 222 260 2204.</p>
+          <a class="btn btn-linea js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
     </div>
@@ -218,6 +224,7 @@
         <input type="text" name="sitio" id="f-sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn btn-oro" type="submit" id="f-enviar">Confirmar asistencia</button>
         <p class="error" id="f-error" role="alert" hidden></p>
+        <p style="text-align:center;font-size:14px;color:var(--suave)">¿Prefieres confirmar por mensaje? <a class="js-wa" href="#" target="_blank" rel="noopener" style="color:var(--oro-2)">Escríbenos por WhatsApp</a></p>
       </form>
       <div class="estado" id="f-ok" role="status" hidden></div>
     </div>
@@ -227,7 +234,7 @@
   <section class="cierre">
     <div class="wrap reveal">
       <p class="script">¡Te esperamos!</p>
-      <img src="/fiestafarmacos/logo.png" alt="Fármacos Continentales" width="700" height="699" loading="lazy" style="width:120px;margin:22px auto 0">
+      <img src="/farmacoscontinentales/logo.png" alt="Fármacos Continentales" width="700" height="699" loading="lazy" style="width:120px;margin:22px auto 0">
       <p class="firma">Invitación por <a href="/eventfilms">PG Event Films</a></p>
     </div>
   </section>
@@ -239,6 +246,15 @@
     var INICIO = new Date("2026-12-03T15:00:00-06:00").getTime();
     /* Identificador de la hoja de Google de este evento en /api/xv-rsvp. */
     var EVENTO = "farmacos";
+    /* WhatsApp para confirmaciones y dudas: 222 260 2204. */
+    var WA = "522222602204";
+    function waUrl(nombre, asiste, partes) {
+      var msg = nombre
+        ? "Hola, confirmo mi asistencia a la Fiesta de Fin de Año de Fármacos Continentales. Nombre: " + nombre + ". " + partes.join(" · ")
+        : "Hola, tengo una duda sobre la Fiesta de Fin de Año de Fármacos Continentales.";
+      return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    }
+    document.querySelectorAll(".js-wa").forEach(function (a) { a.href = waUrl("", true, []); });
 
     // Sobre
     var sobre = document.getElementById("sobre");
@@ -307,7 +323,7 @@
           throw new Error(res && res.error || "error");
         })
         .catch(function () {
-          err.textContent = "No pudimos guardar tu confirmación. Intenta de nuevo en un momento.";
+          err.innerHTML = 'No pudimos guardar tu confirmación. <a href="' + waUrl(nombre, asiste, partes) + '" target="_blank" rel="noopener" style="color:var(--oro-2);font-weight:600">Confírmala por WhatsApp aquí</a>.';
           err.hidden = false;
           btn.removeAttribute("aria-disabled");
           btn.textContent = "Confirmar asistencia";

@@ -50,8 +50,8 @@ const nextConfig = {
         destination: "/mesonmoncloa/index.html",
       },
       {
-        source: "/fiestafarmacos",
-        destination: "/fiestafarmacos/index.html",
+        source: "/farmacoscontinentales",
+        destination: "/farmacoscontinentales/index.html",
       },
       {
         source: "/outfitjefe",
@@ -66,6 +66,8 @@ const nextConfig = {
       { source: "/padellomas", destination: "/propuestapadel", permanent: true },
       // /bodas se volvió PG Event Films (bodas, XV años y eventos sociales).
       { source: "/bodas", destination: "/eventfilms", permanent: true },
+      // La invitación de Fármacos Continentales se movió de nombre.
+      { source: "/fiestafarmacos", destination: "/farmacoscontinentales", permanent: true },
       // Alias legales — por si el enlace se comparte con la ruta larga.
       {
         source: "/terminos-y-condiciones",
