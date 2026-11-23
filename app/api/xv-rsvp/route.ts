@@ -10,6 +10,8 @@ export const dynamic = "force-dynamic";
 const HOJAS: Record<string, { url: string; token: string }> = {
   sack: { url: process.env.XV_SACK_SHEET_URL ?? "", token: process.env.XV_SACK_SHEET_TOKEN ?? "" },
   fatima: { url: process.env.XV_FATIMA_SHEET_URL ?? "", token: process.env.XV_FATIMA_SHEET_TOKEN ?? "" },
+  /* Fiesta de fin de año de Fármacos Continentales (/fiestafarmacos). */
+  farmacos: { url: process.env.FARMACOS_SHEET_URL ?? "", token: process.env.FARMACOS_SHEET_TOKEN ?? "" },
 };
 
 /* Freno sencillo contra envíos automáticos: por IP y global, por hora. */

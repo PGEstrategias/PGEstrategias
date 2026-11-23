@@ -50,6 +50,10 @@ const nextConfig = {
         destination: "/mesonmoncloa/index.html",
       },
       {
+        source: "/fiestafarmacos",
+        destination: "/fiestafarmacos/index.html",
+      },
+      {
         source: "/outfitjefe",
         destination: "/outfitjefe/index.html",
       },

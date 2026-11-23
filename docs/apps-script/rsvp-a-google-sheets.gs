@@ -13,6 +13,7 @@
  *     nombre de cada invitación (ver app/api/xv-rsvp/route.ts):
  *       Sack:   XV_SACK_SHEET_URL   y XV_SACK_SHEET_TOKEN
  *       Fátima: XV_FATIMA_SHEET_URL y XV_FATIMA_SHEET_TOKEN
+ *       Fármacos Continentales: FARMACOS_SHEET_URL y FARMACOS_SHEET_TOKEN
  *     Después hay que volver a desplegar (Redeploy) para que las tome.
  */
 
