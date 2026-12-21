@@ -128,6 +128,7 @@ const IGUALA = {
     "Catálogo del inventario, con todo el rastreo configurado",
     "Perfil de Google optimizado + estrategia de reseñas",
     "Reporte mensual en lenguaje claro",
+    "Renovación del sitio web, edición Navidad incluida",
   ],
 };
 
@@ -708,7 +709,11 @@ export default function PropuestaAutonacionMensualClient() {
               >
                 Revisamos autonacion.mx y armamos una demo funcional con su
                 inventario real, ya vestida para la temporada. La pueden abrir y
-                probar desde el celular.
+                probar desde el celular. La renovación va{" "}
+                <strong style={{ color: "#E4E0DD", fontWeight: 600 }}>
+                  incluida en la iguala
+                </strong>
+                , sin costo extra.
               </p>
             </motion.div>
 
