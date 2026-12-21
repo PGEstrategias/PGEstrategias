@@ -131,6 +131,44 @@ const IGUALA = {
   ],
 };
 
+/* Sitio web: lo que encontramos en autonacion.mx (revisado el 21 dic 2026)
+   y lo que resuelve la demo de temporada. */
+const SITIO_HALLAZGOS = [
+  {
+    t: "Google casi no sabe quiénes son",
+    d: "La pestaña solo dice «Autonación», la portada no tiene título principal y los datos para Google salen sin nombre ni logo.",
+  },
+  {
+    t: "Una portada pesada",
+    d: "Cerca de 120 archivos y 3 MB para cargar el inicio, con 63 scripts. El carrusel sigue mostrando modelos 2025.",
+  },
+  {
+    t: "79 piezas sin orden",
+    d: "Autos, blindados, clásicos, relojes, drones y hasta un robot en la misma lista, sin filtros ni buscador. Hay unidades con precio en $0.",
+  },
+  {
+    t: "Un carrito para autos de millones",
+    d: "«Hacer pedido», carrito y checkout de tienda en línea, cuando la venta real se cierra por WhatsApp.",
+  },
+  {
+    t: "Sucursales sin dirección",
+    d: "Puebla, Hermosillo y Monterrey aparecen sin dirección visible, y el mapa de Hermosillo abre otro negocio.",
+  },
+  {
+    t: "Nada de temporada",
+    d: "Diciembre es mes de aguinaldos y regalos grandes, y el sitio no lo dice. El pie de página todavía dice «Copyrigth 2025».",
+  },
+];
+
+const SITIO_MEJORAS = [
+  "Edición Navidad: nieve, serie de luces, moño animado y cuenta regresiva a Nochebuena y Reyes",
+  "Su promesa al frente: «Sin espera vs. agencia» con sus tiempos reales en barras animadas",
+  "Inventario real con filtros por tipo y buscador; cada unidad se aparta por WhatsApp con el mensaje ya escrito",
+  "«Regálalo con moño»: la entrega sorpresa como servicio de temporada",
+  "Formulario de localización (marca, modelo, color, fecha y ciudad) que llega directo a su WhatsApp",
+  "Sucursales con mapa correcto, título y datos para Google, y una portada ligera que carga rápido en celular",
+];
+
 /* ── UI ─────────────────────────────────────────────────────── */
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -646,6 +684,145 @@ export default function PropuestaAutonacionMensualClient() {
               ))}
             </div>
           </motion.div>
+        </section>
+
+        {/* ============================================================
+            5b · SITIO WEB · EDICIÓN NAVIDAD
+           ============================================================ */}
+        <section
+          className="relative px-6 md:px-14 py-20 md:py-28 overflow-hidden"
+          style={{ background: "#151513" }}
+        >
+          <div className="relative max-w-[1400px] mx-auto">
+            <motion.div {...reveal} className="mb-12 md:mb-16 max-w-[860px]">
+              <Eyebrow>Sitio web · edición Navidad</Eyebrow>
+              <SectionTitle>
+                Su inventario merece{" "}
+                <em style={{ color: "#D63A27", fontStyle: "italic" }}>
+                  una vitrina a su altura.
+                </em>
+              </SectionTitle>
+              <p
+                className="font-body text-[15px] md:text-[17px] leading-[1.7]"
+                style={{ color: "rgba(228,224,221,0.68)" }}
+              >
+                Revisamos autonacion.mx y armamos una demo funcional con su
+                inventario real, ya vestida para la temporada. La pueden abrir y
+                probar desde el celular.
+              </p>
+            </motion.div>
+
+            <motion.a
+              {...reveal}
+              href="/webautonacion"
+              target="_blank"
+              rel="noopener"
+              className="group block relative overflow-hidden mb-14 md:mb-20"
+              style={{ border: "1px solid rgba(228,224,221,0.14)" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/autonacion/preview.jpg"
+                alt="Vista previa de la demo navideña del sitio de Autonación"
+                width={1366}
+                height={820}
+                className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{ background: "linear-gradient(180deg, transparent 55%, rgba(14,14,13,0.9) 100%)" }}
+              />
+              <span
+                className="absolute left-5 bottom-5 md:left-8 md:bottom-8 font-body text-[13px] md:text-[14px] tracking-[0.12em] uppercase px-5 py-3"
+                style={{ background: "#D63A27", color: "#fff", fontWeight: 600 }}
+              >
+                Abrir la demo →
+              </span>
+            </motion.a>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+              <motion.div {...reveal}>
+                <p
+                  className="font-body text-[11px] tracking-[0.22em] uppercase mb-6"
+                  style={{ color: "rgba(228,224,221,0.5)" }}
+                >
+                  Lo que encontramos hoy
+                </p>
+                <div className="flex flex-col">
+                  {SITIO_HALLAZGOS.map((h, i) => (
+                    <div
+                      key={h.t}
+                      className="py-5 flex gap-5"
+                      style={{ borderTop: "1px solid rgba(228,224,221,0.1)" }}
+                    >
+                      <span
+                        className="font-title text-[13px] shrink-0 pt-1"
+                        style={{ color: "#D63A27", fontWeight: 700 }}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p
+                          className="font-title text-[17px] md:text-[19px] mb-1.5"
+                          style={{ fontWeight: 700, color: "#E4E0DD" }}
+                        >
+                          {h.t}
+                        </p>
+                        <p
+                          className="font-body text-[14px] leading-[1.65]"
+                          style={{ color: "rgba(228,224,221,0.62)" }}
+                        >
+                          {h.d}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div {...reveal}>
+                <p
+                  className="font-body text-[11px] tracking-[0.22em] uppercase mb-6"
+                  style={{ color: "rgba(228,224,221,0.5)" }}
+                >
+                  Lo que ya resuelve la demo
+                </p>
+                <div
+                  className="p-7 md:p-9 flex flex-col gap-4"
+                  style={{
+                    background: "rgba(228,224,221,0.03)",
+                    border: "1px solid rgba(228,224,221,0.14)",
+                  }}
+                >
+                  {SITIO_MEJORAS.map((m) => (
+                    <div key={m} className="flex items-start gap-3">
+                      <span
+                        aria-hidden
+                        className="shrink-0 mt-[8px] block"
+                        style={{ width: 5, height: 5, background: "#D63A27" }}
+                      />
+                      <span
+                        className="font-body text-[14px] md:text-[15px] leading-[1.65]"
+                        style={{ color: "rgba(228,224,221,0.75)" }}
+                      >
+                        {m}
+                      </span>
+                    </div>
+                  ))}
+                  <a
+                    href="/webautonacion"
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-3 self-start font-body text-[13px] tracking-[0.14em] uppercase px-6 py-3.5 transition-opacity hover:opacity-85"
+                    style={{ background: "#D63A27", color: "#fff", fontWeight: 600 }}
+                  >
+                    Ver la demo navideña →
+                  </a>
+                </div>
+              </motion.div>
+            </div>
+          </div>
         </section>
 
         {/* ============================================================
