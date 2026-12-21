@@ -36,7 +36,6 @@ const paquetes: Paquete[] = [
       "100–120 fotografías editadas",
       "Video principal de 4–6 min",
       "4 videos cortos para redes sociales",
-      "Photobook digital con web propia",
       "Entrevistas a invitados en vivo",
       "Cobertura total: ceremonia y recepción",
       "Archivos originales incluidos",
@@ -295,6 +294,47 @@ export default function BodasPricing() {
             );
           })}
         </div>
+
+        {/* Promoción de invitaciones con cualquier paquete de video */}
+        <motion.a
+          href="/invitacionesdebodas"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 max-w-5xl mx-auto mt-8 px-6 md:px-8 py-6"
+          style={{
+            background: "linear-gradient(120deg, rgba(210,174,109,0.14) 0%, rgba(231,201,196,0.08) 100%)",
+            border: "1px solid rgba(210,174,109,0.45)",
+          }}
+        >
+          <span
+            className="bodas-heading text-5xl md:text-6xl leading-none shrink-0"
+            style={{ color: GOLD }}
+          >
+            50%
+          </span>
+          <span className="flex-1">
+            <span
+              className="block font-body text-[15px] md:text-[16px] font-medium mb-1"
+              style={{ color: "rgba(247,243,238,0.92)" }}
+            >
+              de descuento en tus invitaciones digitales
+            </span>
+            <span
+              className="block font-body text-[13px] leading-relaxed"
+              style={{ color: "rgba(247,243,238,0.6)" }}
+            >
+              Al contratar cualquier paquete de video. En Eterna van de regalo.
+            </span>
+          </span>
+          <span
+            className="font-body text-[12px] uppercase tracking-[0.16em] shrink-0 transition-opacity group-hover:opacity-80"
+            style={{ color: GOLD }}
+          >
+            Ver invitaciones →
+          </span>
+        </motion.a>
 
         {/* Nota de cobertura — breve y precisa */}
         <motion.p

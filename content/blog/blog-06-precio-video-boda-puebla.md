@@ -39,7 +39,7 @@ El paquete **Momentos** es un video de 2 minutos con los mejores momentos del d�
 
 ### Cobertura completa de foto y video: $8,500
 
-El paquete **Para siempre** incluye de 100 a 120 fotografías editadas, un video principal de 4 a 6 minutos, 4 videos cortos para redes sociales, photobook digital con web propia, entrevistas a invitados en vivo, cobertura de ceremonia y recepción, y los archivos originales.
+El paquete **Para siempre** incluye de 100 a 120 fotografías editadas, un video principal de 4 a 6 minutos, 4 videos cortos para redes sociales, entrevistas a invitados en vivo, cobertura de ceremonia y recepción, y los archivos originales.
 
 ### Cobertura de cine: $32,000
 
@@ -48,6 +48,8 @@ El paquete **Esencia** suma un videógrafo y un camarógrafo, cineminuto de hast
 ### La mayor cobertura: $47,300
 
 El paquete **Eterna** incluye todo lo de Esencia, más el get ready de los novios, un segundo videógrafo, 500 fotografías, photobook impreso y las [invitaciones digitales](/invitacionesdebodas) de regalo.
+
+Con cualquiera de los otros paquetes de video, las [invitaciones digitales](/invitacionesdebodas) tienen 50% de descuento.
 
 ## Cómo elegir sin pagar de más
 
