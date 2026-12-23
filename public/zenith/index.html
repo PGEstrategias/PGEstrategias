@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zenith Motors · Estrénalo esta Navidad</title>
+<meta name="description" content="Porsche, Corvette, BMW M y más seminuevos premium en Puebla. Aparta desde $5,000, maneja y estrénalo antes de Nochebuena.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/zenith/logo-zenith.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --grafito: #0b0b0c; --panel: #151517; --panel2: #1c1c1f; --linea: rgba(255,255,255,.1);
+    --claro: #f2f2ef; --tinta: #0f0f11; --gris: #a3a3aa; --gris2: #5d5d63;
+    --rojo: #c8102e; --oro: #e3b764; --pino: #17402e;
+    --tono: 178 196 214;
+    --lado: clamp(16px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { background: var(--grafito); color: #fff; font: 400 17px/1.55 "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; color: inherit; }
+  .marco { max-width: 1320px; margin: 0 auto; padding: 0 var(--lado); }
+  .display { font-stretch: 62%; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: -.005em; }
+  .oro { color: var(--oro); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid transparent; cursor: pointer; transition: transform .25s, background .25s, box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-blanco { background: #fff; color: var(--grafito); }
+  .btn-linea { border-color: rgba(255,255,255,.22); color: #fff; }
+  .btn-negro { background: var(--grafito); color: #fff; }
+  .btn-rojo { background: var(--rojo); color: #fff; box-shadow: 0 12px 30px -10px rgba(200,16,46,.8); }
+  .etiqueta { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+  .claro { background: var(--claro); color: var(--tinta); }
+  .claro .etiqueta { color: var(--gris2); }
+  section { position: relative; }
+  .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 40px; margin-bottom: 36px; }
+  .cabeza h2 { font-size: clamp(44px, 7vw, 92px); }
+  .cabeza p { max-width: 420px; color: var(--gris); font-size: 15px; }
+  .claro .cabeza p { color: var(--gris2); }
+
+  /* Barra de temporada */
+  .temporada { position: relative; z-index: 60; text-align: center; padding: 9px 16px; font-size: 13.5px; font-weight: 500; background: linear-gradient(90deg, #7d0a1d, var(--rojo) 50%, #7d0a1d); }
+  .temporada b { font-weight: 700; color: #ffe9bf; }
+  .temporada .cd { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 6px; background: rgba(0,0,0,.25); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Nav pastilla + luces */
+  .nav { position: sticky; top: 10px; z-index: 50; padding: 0 var(--lado); margin-top: 12px; }
+  .nav .pastilla { max-width: 1320px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px; border-radius: 999px; border: 1px solid var(--linea); background: rgba(11,11,12,.72); backdrop-filter: blur(16px); position: relative; }
+  .nav .logo img { height: 26px; width: auto; }
+  .nav ul { display: flex; gap: 32px; list-style: none; font-size: 15px; font-weight: 500; }
+  .nav ul a { opacity: .85; } .nav ul a:hover { opacity: 1; }
+  .nav .btn { padding: 11px 18px; font-size: 15px; }
+  .luces { position: absolute; left: 22px; right: 22px; bottom: -13px; height: 20px; pointer-events: none; }
+  .luces svg { width: 100%; height: 20px; overflow: visible; }
+  .foco { animation: brilla 2.6s ease-in-out infinite; }
+  @keyframes brilla { 0%,100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); } 50% { opacity: .3; filter: none; } }
+  @media (max-width: 820px) { .nav ul { display: none; } }
+
+  /* Hero */
+  .hero { min-height: calc(100vh - 110px); padding: 20px 0 44px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+    background: radial-gradient(60% 55% at 55% 30%, rgb(var(--tono) / .22), transparent 70%), radial-gradient(40% 40% at 10% 90%, rgba(200,16,46,.16), transparent 70%), var(--grafito); transition: background 1s; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent); }
+  #nieve { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .escena { position: relative; z-index: 2; height: min(40vh, 380px); display: grid; place-items: center; margin-top: 10px; }
+  .gigante { position: absolute; top: -4%; left: 50%; transform: translateX(-50%); font-size: clamp(130px, 26vw, 330px); color: rgba(255,255,255,.09); white-space: nowrap; pointer-events: none; }
+  .auto-hero { position: relative; width: min(640px, 88vw, 66vh); transition: opacity .5s, transform .7s cubic-bezier(.16,.84,.24,1); }
+  .auto-hero.fuera { opacity: 0; transform: translateX(40px) scale(.97); }
+  .auto-hero img { width: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+  .auto-hero::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -4px; height: 20px; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.75), transparent); }
+  .mono { position: absolute; width: 17%; top: 14%; left: 46%; z-index: 3; animation: flota 5s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+  @keyframes flota { 50% { transform: translateY(-8px) rotate(-3deg); } }
+  .dato { position: absolute; z-index: 3; padding: 9px 14px; border-radius: 14px; background: rgba(20,20,22,.7); border: 1px solid var(--linea); backdrop-filter: blur(10px); font-size: 12px; color: var(--gris); }
+  .dato b { display: block; color: #fff; font-size: 17px; }
+  .d1 { left: 4%; top: 30%; } .d2 { right: 6%; top: 18%; } .d3 { right: 2%; bottom: 18%; }
+  .hero .texto { position: relative; z-index: 5; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; }
+  .hero h1 { font-size: clamp(46px, 6vw, 84px); margin: 10px 0 14px; }
+  .hero .lead { color: var(--gris); max-width: 520px; }
+  .hero .lead b { color: #fff; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .selector { display: flex; gap: 10px; }
+  .sel { width: 124px; padding: 8px 8px 10px; border-radius: 14px; border: 1px solid var(--linea); background: rgba(255,255,255,.03); cursor: pointer; text-align: left; position: relative; overflow: hidden; }
+  .sel[aria-pressed="true"] { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.08); }
+  .sel span { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
+  .sel i { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 2px; background: rgba(255,255,255,.15); }
+  .sel[aria-pressed="true"] i::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: barra 7s linear forwards; }
+  @keyframes barra { from { transform: scaleX(0); } }
+  @media (max-width: 980px) { .hero .texto { grid-template-columns: 1fr; } .selector { overflow-x: auto; padding-bottom: 4px; } .sel { flex: 0 0 112px; } .d1 { display: none; } .escena { height: 300px; } }
+
+  /* Desfile */
+  .desfile { padding: 90px 0 30px; overflow: hidden; }
+  .desfile h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; max-width: 760px; }
+  .cinta { display: flex; gap: 40px; margin-top: 40px; width: max-content; animation: desfila 40s linear infinite; }
+  .cinta:hover { animation-play-state: paused; }
+  @keyframes desfila { to { transform: translateX(-50%); } }
+  .cinta figure { width: 300px; }
+  .cinta figcaption { font-size: 14px; font-weight: 600; margin-top: 6px; }
+  .cinta small { display: block; color: var(--gris2); font-weight: 400; font-size: 12.5px; }
+
+  /* Regalos por presupuesto */
+  .regalos { padding: 90px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .tab { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--linea-c, rgba(15,15,17,.14)); background: #fff; cursor: pointer; font-size: 15px; font-weight: 600; }
+  .tab.on { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  .fila-regalos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1000px) { .fila-regalos { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Tarjeta de auto */
+  .tarjeta { background: #fff; color: var(--tinta); border-radius: 18px; overflow: hidden; border: 1px solid rgba(15,15,17,.08); display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s; }
+  .tarjeta:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.45); }
+  .tarjeta .foto { position: relative; aspect-ratio: 4/3; overflow: hidden; background: #ddd; }
+  .tarjeta .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+  .tarjeta:hover .foto img { transform: scale(1.05); }
+  .lazo { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--rojo); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+  .tarjeta .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .tarjeta h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .tarjeta .meta { font-size: 12.5px; color: var(--gris2); }
+  .tarjeta .precio { font-size: 21px; font-weight: 800; margin-top: 6px; letter-spacing: -.01em; }
+  .tarjeta .mes { font-size: 12.5px; color: var(--gris2); display: flex; align-items: center; gap: 6px; }
+  .tarjeta .mes::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1fae5b; }
+  .tarjeta .acc { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; }
+  .tarjeta .acc a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .tarjeta .acc .ap { background: var(--tinta); color: #fff; }
+  .tarjeta .acc .ve { border: 1px solid rgba(15,15,17,.15); }
+
+  /* Inventario */
+  .inventario { padding: 40px 0 100px; }
+  .filtros { position: sticky; top: 84px; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; margin-bottom: 26px; border-radius: 18px; background: rgba(242,242,239,.9); backdrop-filter: blur(10px); border: 1px solid rgba(15,15,17,.08); }
+  .filtros input, .filtros select { padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(15,15,17,.14); background: #fff; color: var(--tinta); font-size: 14px; }
+  .filtros input { flex: 1 1 220px; }
+  .chip { padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(15,15,17,.14); background: #fff; color: var(--tinta); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip.on { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  .malla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 1100px) { .malla { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .malla, .fila-regalos { grid-template-columns: 1fr 1fr; gap: 10px; } .tarjeta .info { padding: 10px 11px 12px; } .tarjeta h3 { font-size: 13.5px; } .tarjeta .precio { font-size: 16px; } .tarjeta .meta, .tarjeta .mes { font-size: 11px; } .tarjeta .acc { flex-direction: column; } .lazo { font-size: 9.5px; padding: 4px 8px; } .filtros { position: static; } }
+  .cuenta { font-size: 14px; color: var(--gris2); margin-bottom: 16px; }
+  .mas { display: flex; justify-content: center; margin-top: 30px; }
+  .vacio { display: none; padding: 30px 0; color: var(--gris2); }
+
+  /* Pasos */
+  .pasos { padding: 100px 0; background: radial-gradient(50% 60% at 85% 10%, rgba(23,64,46,.55), transparent 70%), var(--grafito); }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .paso { padding: 26px; border-radius: 20px; background: var(--panel); border: 1px solid var(--linea); }
+  .paso .n { font-size: 64px; color: rgba(255,255,255,.14); }
+  .paso h3 { font-size: 22px; margin: 10px 0 6px; }
+  .paso p { color: var(--gris); font-size: 15px; }
+  .paso.especial { background: linear-gradient(150deg, rgba(200,16,46,.28), var(--panel) 60%); border-color: rgba(200,16,46,.45); }
+  @media (max-width: 820px) { .tres { grid-template-columns: 1fr; } }
+
+  /* Aguinaldo */
+  .aguinaldo { padding: 100px 0; }
+  .ag-caja { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: #fff; border-radius: 28px; padding: clamp(22px, 4vw, 50px); border: 1px solid rgba(15,15,17,.08); }
+  .ag-caja label { display: block; font-size: 13px; font-weight: 600; color: var(--gris2); margin: 16px 0 8px; }
+  .ag-caja select, .ag-caja input[type=number] { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(15,15,17,.15); background: #fff; color: var(--tinta); }
+  .ag-caja input[type=range] { width: 100%; accent-color: var(--rojo); }
+  .resultado { border-radius: 22px; padding: 30px; background: var(--grafito); color: #fff; position: relative; overflow: hidden; }
+  .resultado .grande { font-size: clamp(54px, 8vw, 86px); margin: 6px 0; }
+  .resultado ul { list-style: none; display: grid; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--gris); }
+  .resultado ul li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--linea); padding-top: 8px; }
+  .resultado ul b { color: #fff; }
+  .resultado small { display: block; margin-top: 16px; font-size: 12px; color: var(--gris); }
+  @media (max-width: 860px) { .ag-caja { grid-template-columns: 1fr; } }
+
+  /* Regalo con moño */
+  .moño { padding: 0 0 100px; }
+  .moño .caja { display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden; background: var(--tinta); color: #fff; }
+  .moño .caja > div { padding: clamp(26px, 5vw, 60px); display: flex; flex-direction: column; justify-content: center; }
+  .moño .foto { position: relative; min-height: 340px; }
+  .moño .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .moño h2 { font-size: clamp(44px, 6vw, 80px); margin: 10px 0 14px; }
+  .moño p { color: var(--gris); }
+  @media (max-width: 860px) { .moño .caja { grid-template-columns: 1fr; } }
+
+  /* Búsqueda y venta */
+  .busca { padding: 100px 0; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .busca h2, .vende h2 { font-size: clamp(42px, 6vw, 80px); }
+  .busca p { color: var(--gris2); margin-top: 14px; max-width: 420px; }
+  form.pedir { display: grid; gap: 10px; }
+  form.pedir input { padding: 14px 18px; border-radius: 999px; border: 1px solid rgba(15,15,17,.15); background: #fff; color: var(--tinta); }
+  .vende { padding: 0 0 100px; }
+  .vende .tres .paso { background: #fff; border-color: rgba(15,15,17,.08); }
+  .vende .tres .paso p { color: var(--gris2); }
+  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
+
+  /* Sucursales */
+  .sucursales { padding: 100px 0; background: radial-gradient(50% 60% at 10% 0%, rgba(200,16,46,.15), transparent 70%), var(--grafito); }
+  .suc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .suc article { padding: 28px; border-radius: 22px; background: var(--panel); border: 1px solid var(--linea); }
+  .suc h3 { font-size: 34px; }
+  .suc p { color: var(--gris); margin: 8px 0 18px; font-size: 15px; }
+  .suc .acc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .aviso { margin-top: 18px; color: var(--gris); font-size: 14px; }
+  @media (max-width: 820px) { .suc { grid-template-columns: 1fr; } }
+
+  footer { padding: 40px 0 110px; border-top: 1px solid var(--linea); color: var(--gris); font-size: 13px; }
+  footer .marco { display: flex; flex-wrap: wrap; gap: 16px 30px; justify-content: space-between; align-items: center; }
+  footer img { height: 24px; width: auto; }
+  footer a { text-decoration: underline; }
+
+  .wa { position: fixed; right: 16px; bottom: 16px; z-index: 70; display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border-radius: 999px; background: #fff; color: var(--grafito); font-weight: 700; font-size: 15px; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+  .wa svg { width: 20px; height: 20px; }
+  .nieve-btn { position: fixed; left: 16px; bottom: 16px; z-index: 70; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--linea); background: rgba(21,21,23,.85); color: var(--gris); font-size: 13px; cursor: pointer; backdrop-filter: blur(8px); }
+
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.16,.84,.24,1), transform .9s cubic-bezier(.16,.84,.24,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="temporada">🎄 <b>Edición Navidad:</b> aparta desde $5,000 y estrena antes de las fiestas <span class="cd" id="cd">…</span></div>
+
+<header class="nav">
+  <div class="pastilla">
+    <a class="logo" href="#inicio" aria-label="Zenith Motors, inicio"><img src="/zenith/logo-zenith.png" alt="Zenith Motors" width="121" height="26"></a>
+    <ul>
+      <li><a href="#regalos">Regalos</a></li>
+      <li><a href="#inventario">Inventario</a></li>
+      <li><a href="#aguinaldo">Tu aguinaldo</a></li>
+      <li><a href="#sucursales">Sucursales</a></li>
+    </ul>
+    <a class="btn btn-blanco js-wa" data-msg="Hola Zenith, quiero información de un auto." href="#">WhatsApp</a>
+    <div class="luces" aria-hidden="true"><svg id="luces" preserveAspectRatio="none"></svg></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <div class="marco" style="width:100%;position:relative;z-index:2">
+    <div class="escena">
+      <div class="gigante display" id="gigante">911</div>
+      <div class="auto-hero" id="autoHero">
+        <img id="heroImg" src="/zenith/recortes/porsche-911-carrera-s-780.webp" srcset="/zenith/recortes/porsche-911-carrera-s-520.webp 520w, /zenith/recortes/porsche-911-carrera-s-780.webp 780w, /zenith/recortes/porsche-911-carrera-s-1100.webp 1100w" sizes="(min-width: 900px) 760px, 88vw" alt="Porsche 911 Carrera S 2024" width="780" height="393" fetchpriority="high">
+        <svg class="mono" viewBox="0 0 120 100" aria-hidden="true">
+          <path d="M60 52 C30 10 0 22 12 44 C20 58 44 56 60 52Z" fill="#d4142f"/><path d="M60 52 C90 10 120 22 108 44 C100 58 76 56 60 52Z" fill="#a90d24"/>
+          <path d="M60 52 L40 96 L50 92 L56 100 L60 56Z" fill="#8a0a1d"/><path d="M60 52 L80 96 L70 92 L64 100 L60 56Z" fill="#d4142f"/>
+          <ellipse cx="60" cy="52" rx="11" ry="9" fill="#ef2c47"/><path d="M24 32 C34 26 44 34 52 44" stroke="rgba(255,255,255,.4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="dato d1">Año<b id="hAnio">2024</b></div>
+      <div class="dato d2">Kilómetros<b id="hKm">11,157</b></div>
+      <div class="dato d3">Desde<b id="hMes">—</b></div>
+    </div>
+    <div class="texto">
+      <div>
+        <span class="etiqueta" id="hEtq">En piso hoy · Chachapa</span>
+        <h1 class="display">Estrénalo antes <span class="oro">de Nochebuena.</span></h1>
+        <p class="lead"><span id="hNombre">Porsche 911 Carrera S</span> en <b id="hPrecio">$3,288,000</b>. Apártalo desde $5,000, agenda tu prueba de manejo y llévatelo con moño.</p>
+        <div class="ctas">
+          <a class="btn btn-blanco" id="hVer" href="#">Apartar este auto →</a>
+          <a class="btn btn-linea" href="#regalos">Ver regalos</a>
+        </div>
+      </div>
+      <div class="selector" id="selector" aria-label="Autos en portada"></div>
+    </div>
+  </div>
+</section>
+
+<section class="desfile claro">
+  <div class="marco"><h2 class="rv">Escoge tu auto, apártalo desde el celular y ven a manejarlo. <span style="color:var(--rojo)">Esta Navidad, sin vueltas.</span></h2></div>
+  <div class="cinta" id="cinta" aria-hidden="true"></div>
+</section>
+
+<section class="regalos claro" id="regalos">
+  <div class="marco">
+    <div class="cabeza rv">
+      <h2 class="display">Regalos<br>sobre ruedas</h2>
+      <p>Elige tu presupuesto y te mostramos lo que hoy está en piso. Todos se apartan desde $5,000 y se entregan con moño.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-r="0-400000">Hasta $400 mil</button>
+      <button class="tab" data-r="400000-1000000">$400 mil a $1 millón</button>
+      <button class="tab" data-r="1000000-2000000">$1 a $2 millones</button>
+      <button class="tab" data-r="2000000-99000000">Más de $2 millones</button>
+    </div>
+    <div class="fila-regalos" id="filaRegalos"></div>
+  </div>
+</section>
+
+<section class="inventario claro" id="inventario">
+  <div class="marco">
+    <div class="cabeza rv">
+      <h2 class="display">Inventario completo</h2>
+      <p>Filtra por tipo, presupuesto o marca. <span id="total">87</span> autos en Chachapa y Lomas de Angelópolis.</p>
+    </div>
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Buscar marca o modelo" aria-label="Buscar marca o modelo">
+      <button class="chip on" data-c="">Todos</button>
+      <button class="chip" data-c="Deportivo">Deportivo</button>
+      <button class="chip" data-c="SUV">SUV</button>
+      <button class="chip" data-c="Pick-up">Pick-up</button>
+      <button class="chip" data-c="Sedán y hatchback">Sedán y hatchback</button>
+      <button class="chip" data-c="Van y trabajo">Van y trabajo</button>
+      <select id="tope" aria-label="Presupuesto"><option value="">Precio</option><option value="400000">Hasta $400 mil</option><option value="700000">Hasta $700 mil</option><option value="1000000">Hasta $1 millón</option><option value="2000000">Hasta $2 millones</option></select>
+      <select id="orden" aria-label="Ordenar"><option value="exc">Más exclusivos</option><option value="bar">Menor precio</option><option value="new">Más nuevos</option><option value="km">Menos kilómetros</option></select>
+    </div>
+    <p class="cuenta" id="cuenta"></p>
+    <div class="malla" id="malla"></div>
+    <p class="vacio" id="vacio">No está en piso… <a href="#busca" style="text-decoration:underline;font-weight:600">pídenos que lo busquemos →</a></p>
+    <div class="mas"><button class="btn btn-negro" id="verMas">Ver más autos</button></div>
+  </div>
+</section>
+
+<section class="pasos" id="pasos">
+  <div class="marco">
+    <div class="cabeza rv"><h2 class="display">Comprar es así de fácil</h2><p>Todo desde tu celular, sin llamadas ni filas. Y en diciembre, con entrega de regalo.</p></div>
+    <div class="tres">
+      <div class="paso rv"><div class="n display">01</div><h3>Apártalo</h3><p>Apártalo desde $5,000 y contacta a un asesor.</p></div>
+      <div class="paso rv"><div class="n display">02</div><h3>Manéjalo</h3><p>Escoge día, hora y sucursal. Te esperamos con el auto listo.</p></div>
+      <div class="paso especial rv"><div class="n display">03</div><h3>Llévatelo con moño 🎁</h3><p>De contado o a crédito. Coordinamos la entrega sorpresa para que el momento sea tan grande como el regalo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="aguinaldo claro" id="aguinaldo">
+  <div class="marco">
+    <div class="cabeza rv"><h2 class="display">Tu aguinaldo,<br>tu enganche</h2><p>Mueve el enganche y ve cuánto pagarías al mes con el crédito de Zenith. Te mandamos la cotización formal por WhatsApp.</p></div>
+    <div class="ag-caja rv">
+      <div>
+        <label for="agAuto">Auto</label>
+        <select id="agAuto"></select>
+        <label for="agEng">Enganche: <b id="agEngTxt"></b> (<span id="agPct"></span>)</label>
+        <input id="agEng" type="range" min="10" max="70" step="5" value="30">
+        <label for="agMeses">Plazo</label>
+        <select id="agMeses"><option value="3">3 meses sin intereses</option><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48">48 meses</option><option value="60" selected>60 meses</option></select>
+      </div>
+      <div class="resultado">
+        <span class="etiqueta">Pagarías al mes</span>
+        <div class="grande display" id="agPago">—</div>
+        <ul>
+          <li>Precio <b id="agPrecio"></b></li>
+          <li>Enganche <b id="agEnganche"></b></li>
+          <li>Monto a financiar <b id="agMonto"></b></li>
+        </ul>
+        <a class="btn btn-blanco js-wa" id="agWa" style="margin-top:20px" href="#">Pedir mi cotización →</a>
+        <small>Tasa de 1.9 % mensual sobre el monto a financiar; a 3 meses, sin intereses. Sin comisión por apertura. No incluye seguro. Cálculo ilustrativo, sujeto a aprobación.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="moño claro">
+  <div class="marco">
+    <div class="caja rv">
+      <div class="foto"><img src="/zenith/ford-mustang-gt-convertible-g.webp" alt="Ford Mustang GT Convertible en el piso de Zenith Motors" loading="lazy" width="1000" height="750"></div>
+      <div>
+        <span class="etiqueta">Entrega navideña</span>
+        <h2 class="display">Regálalo<br><span class="oro">con moño.</span></h2>
+        <p>Tú eliges el auto y el momento. Lo preparamos con moño y lo entregamos en sucursal, listo para la foto y para la sorpresa.</p>
+        <div style="margin-top:24px"><a class="btn btn-rojo js-wa" data-msg="Hola Zenith, quiero regalar un auto esta Navidad. ¿Me ayudan a planear la entrega con moño?" href="#">Planear mi sorpresa</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="busca claro" id="busca">
+  <div class="marco dos">
+    <div class="rv"><h2 class="display">¿Buscas un auto que no está en piso?</h2><p>Lamborghini, Audi R8 o el que traigas en mente: dinos cuál y tu presupuesto. Lo buscamos con nuestra red y te avisamos por WhatsApp.</p></div>
+    <form class="pedir rv" id="pedir">
+      <input id="pAuto" required placeholder="Ej. Lamborghini Huracán 2021" aria-label="Auto que buscas">
+      <input id="pPres" placeholder="Presupuesto aproximado" aria-label="Presupuesto aproximado">
+      <button class="btn btn-negro" style="justify-content:center" type="submit">Pedirlo por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="vende claro">
+  <div class="marco">
+    <div class="cabeza rv"><h2 class="display">Estrena dejando<br>tu auto a cuenta</h2><p>Revisamos tu auto, te damos una oferta y tú eliges cómo cerrar.</p></div>
+    <div class="tres">
+      <div class="paso rv"><h3>A cuenta</h3><p>Lo dejas como parte del pago de tu siguiente auto.</p></div>
+      <div class="paso rv"><h3>Pago de contado</h3><p>Te lo compramos y te pagamos al cerrar el trato.</p></div>
+      <div class="paso rv"><h3>A consignación</h3><p>Lo exhibimos en nuestro piso y lo vendemos por ti.</p></div>
+    </div>
+    <div style="margin-top:26px"><a class="btn btn-negro js-wa" data-msg="Hola Zenith, quiero cotizar mi auto para dejarlo a cuenta." href="#">Cotizar mi auto por WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="sucursales" id="sucursales">
+  <div class="marco">
+    <div class="cabeza rv"><h2 class="display">Ven a verlos<br>en persona</h2><p>Dos pisos de exhibición en Puebla.</p></div>
+    <div class="suc">
+      <article class="rv"><span class="etiqueta">Sucursal</span><h3 class="display">Chachapa</h3><p>Carr. Federal Puebla–Tehuacán, Chachapa Centro, 72980 Amozoc de Mota, Pue.<br>Lunes a viernes de 9 a 19 h. Sábado de 9 a 16 h.</p><div class="acc"><a class="btn btn-blanco" target="_blank" rel="noopener" href="https://maps.app.goo.gl/z1SoLPUKVRCRCbvE6">Cómo llegar</a><a class="btn btn-linea" href="tel:+522226708580">Llamar</a></div></article>
+      <article class="rv"><span class="etiqueta">Sucursal</span><h3 class="display">Lomas de Angelópolis</h3><p>Blvd. Europa 5923, Lomas de Angelópolis, 72830 Tlaxcalancingo, Pue.<br>Lunes a viernes de 9 a 19 h. Sábado de 9 a 16 h.</p><div class="acc"><a class="btn btn-blanco" target="_blank" rel="noopener" href="https://maps.app.goo.gl/zUDCm5eShqX6zrGD7">Cómo llegar</a><a class="btn btn-linea" href="tel:+522221246106">Llamar</a></div></article>
+    </div>
+    <p class="aviso">🎄 Pregunta por WhatsApp los horarios del 24 y 31 de diciembre.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="marco">
+    <img src="/zenith/logo-zenith.png" alt="Zenith Motors" width="112" height="24">
+    <span>Zenith Motors · Seminuevos premium en Chachapa y Lomas de Angelópolis, Puebla.</span>
+    <span>Sitio demo por <a href="https://pgestrategias.com">PG Estrategias</a></span>
+  </div>
+</footer>
+
+<a class="wa js-wa" data-msg="Hola Zenith, vi su sitio y quiero información." href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1.01-2.4.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>WhatsApp</a>
+<button class="nieve-btn" id="nieveBtn" aria-pressed="true">❄ Nieve: sí</button>
+
+<script type="application/json" id="datos">[{"i":"porsche-911-carrera-kit-de-gt3","n":"Porsche 911 Carrera Kit de GT3","m":"Porsche","a":2020,"p":2598000,"k":36374,"c":"Deportivo","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"ford-ranger-raptor","n":"Ford Ranger Raptor","m":"Ford","a":2021,"p":698000,"k":null,"c":"Pick-up","s":"Chachapa","d":false,"t":"automatica"},{"i":"chevrolet-silverado-1500-tipo-estacas","n":"Chevrolet Silverado 1500 Tipo Estacas","m":"Chevrolet","a":2016,"p":338000,"k":89600,"c":"Pick-up","s":"Chachapa","d":false,"t":"manual"},{"i":"chevrolet-silverado-1500","n":"Chevrolet Silverado 1500","m":"Chevrolet","a":2015,"p":328000,"k":null,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"kia-k3-gt-line","n":"Kia K3 GT Line","m":"Kia","a":2024,"p":358000,"k":68896,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"mercedes-benz-amg-g-63","n":"Mercedes-Benz AMG G 63","m":"Mercedes-Benz","a":2021,"p":3298000,"k":25552,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"honda-crv-touring","n":"Honda CRV Touring","m":"Honda","a":2021,"p":418000,"k":84161,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"mini-cooper-jmc-iconic","n":"MINI Cooper JMC Iconic","m":"MINI","a":2022,"p":458000,"k":60095,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"freightliner-cascadia-126-pipa-de-agua","n":"Freightliner Cascadia 126 Pipa de Agua","m":"Freightliner","a":2018,"p":898000,"k":null,"c":"Van y trabajo","s":"Chachapa","d":false,"t":"manual"},{"i":"freightliner-cascadia-125-tractocamion","n":"Freightliner Cascadia 125 Tractocamión","m":"Freightliner","a":2018,"p":989000,"k":null,"c":"Van y trabajo","s":"Chachapa","d":false,"t":"manual"},{"i":"freightliner-international-prostar","n":"Freightliner International ProStar","m":"Freightliner","a":2016,"p":1170000,"k":null,"c":"Van y trabajo","s":"Chachapa","d":false,"t":"manual"},{"i":"volkswagen-saveiro-robust-2023","n":"Volkswagen Saveiro Robust","m":"Volkswagen","a":2023,"p":278000,"k":23220,"c":"Pick-up","s":"Chachapa","d":false,"t":"manual"},{"i":"ford-mustang-gt-convertible","n":"Ford Mustang GT Convertible","m":"Ford","a":2025,"p":1278000,"k":4749,"c":"Deportivo","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"mercedes-benz-amg-a-45-s-hb","n":"Mercedes-Benz AMG A 45 S HB","m":"Mercedes-Benz","a":2024,"p":1198000,"k":19682,"c":"Deportivo","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"volkswagen-teramont-highline-blindaje-3-plus","n":"Volkswagen Teramont Highline Blindaje 3 Plus","m":"Volkswagen","a":2024,"p":1150000,"k":31545,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"mazda-2","n":"Mazda 2","m":"Mazda","a":2019,"p":208000,"k":null,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"volkswagen-nivus-highline","n":"Volkswagen Nivus Highline","m":"Volkswagen","a":2024,"p":358000,"k":46646,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"ford-maverick-xlt","n":"Ford Maverick XLT","m":"Ford","a":2022,"p":458000,"k":93277,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"volkswagen-saveiro-robust","n":"Volkswagen Saveiro Robust","m":"Volkswagen","a":2023,"p":278000,"k":37427,"c":"Pick-up","s":"Lomas de Angelópolis","d":false,"t":"manual"},{"i":"chevrolet-aveo-paq-c-lt","n":"Chevrolet Aveo Paq. C LT","m":"Chevrolet","a":2024,"p":228000,"k":4407,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"dodge-challenger-srt","n":"Dodge Challenger SRT","m":"Dodge","a":2019,"p":548000,"k":51344,"c":"Deportivo","s":"Chachapa","d":false,"t":"automática"},{"i":"ford-lobo-raptor","n":"Ford Lobo Raptor","m":"Ford","a":2019,"p":1038000,"k":55623,"c":"Pick-up","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"chevrolet-corvette-c8-stingray-performance","n":"Chevrolet Corvette C8 Stingray Performance","m":"Chevrolet","a":2020,"p":2638000,"k":39629,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"bmw-m440i-xdrive-coupe","n":"BMW M440i xDrive Coupé","m":"BMW","a":2022,"p":848000,"k":49148,"c":"Deportivo","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"audi-a3-dynamic","n":"Audi A3 Dynamic","m":"Audi","a":2020,"p":338000,"k":58746,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"dodge-ram-2500-crew-cab","n":"Dodge RAM 2500 Crew Cab","m":"Dodge","a":2019,"p":638000,"k":86241,"c":"Pick-up","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"ford-expedition-platinum-max","n":"Ford Expedition Platinum MAX","m":"Ford","a":2025,"p":1780000,"k":14353,"c":"SUV","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"jeep-wrangler-rubicon-4-x-4","n":"Jeep Wrangler Rubicon 4x4","m":"Jeep","a":2018,"p":790000,"k":49842,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"kia-k3-sd","n":"Kia K3 SD","m":"Kia","a":2026,"p":348000,"k":15403,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"manual"},{"i":"bmw-430i-coupe-paquete-m","n":"BMW 430i Coupé Paquete M","m":"BMW","a":2021,"p":688000,"k":61418,"c":"Deportivo","s":"Chachapa","d":false,"t":"automática"},{"i":"porsche-911-carrera-s","n":"Porsche 911 Carrera S","m":"Porsche","a":2024,"p":3288000,"k":11157,"c":"Deportivo","s":"Chachapa","d":true,"t":"automática"},{"i":"nissan-versa-advance","n":"Nissan Versa Advance","m":"Nissan","a":2025,"p":358000,"k":5345,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"nissan-kicks-platinum","n":"Nissan Kicks Platinum","m":"Nissan","a":2024,"p":438000,"k":24909,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"honda-crv-grand-touring","n":"Honda CRV Grand Touring","m":"Honda","a":2016,"p":298000,"k":87092,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"nissan-np-300-pick-up","n":"Nissan NP 300 Pick Up","m":"Nissan","a":2017,"p":328000,"k":null,"c":"Pick-up","s":"Chachapa","d":false,"t":"manual"},{"i":"dodge-charger-srt-hellcat-widebody-redeye","n":"Dodge Charger SRT Hellcat Widebody Redeye","m":"Dodge","a":2022,"p":2198000,"k":21310,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"volkswagen-t-cross-trendline-2","n":"Volkswagen T-Cross Trendline","m":"Volkswagen","a":2022,"p":308000,"k":40320,"c":"SUV","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"ford-territory-trend","n":"Ford Territory Trend","m":"Ford","a":2026,"p":558000,"k":19041,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"toyota-hiace-van","n":"Toyota Hiace Van","m":"Toyota","a":2020,"p":648000,"k":null,"c":"Van y trabajo","s":"Chachapa","d":false,"t":"manual"},{"i":"volkswagen-teramont-cross-sport-r-line","n":"Volkswagen Teramont Cross Sport R-Line","m":"Volkswagen","a":2024,"p":858000,"k":25134,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"volkswagen-t-cross-trendline","n":"Volkswagen T-Cross Trendline","m":"Volkswagen","a":2023,"p":328000,"k":49016,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"nissan-frontier-king","n":"Nissan Frontier King","m":"Nissan","a":2013,"p":298000,"k":null,"c":"Pick-up","s":"Chachapa","d":false,"t":"automatica"},{"i":"ford-mustang-gt-coupe","n":"Ford Mustang GT Coupé","m":"Ford","a":2025,"p":1258000,"k":10007,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"manual"},{"i":"nissan-nismo-o-z","n":"Nissan Z Nismo","m":"Nissan","a":2023,"p":948000,"k":43888,"c":"Deportivo","s":"Chachapa","d":false,"t":"automatica"},{"i":"ford-mustang-shelby","n":"Ford Mustang Shelby","m":"Ford","a":2008,"p":978000,"k":39111,"c":"Deportivo","s":"Chachapa","d":true,"t":"manual"},{"i":"chevrolet-tracker-ls-2","n":"Chevrolet Tracker LS","m":"Chevrolet","a":2024,"p":358000,"k":null,"c":"SUV","s":"Chachapa","d":false,"t":"manual"},{"i":"dodge-challenger-gt","n":"Dodge Challenger GT","m":"Dodge","a":2022,"p":738000,"k":63891,"c":"Deportivo","s":"Chachapa","d":false,"t":"automática"},{"i":"kia-sonet-ex","n":"Kia Sonet EX","m":"Kia","a":2026,"p":398000,"k":5915,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"dodge-durango-gt","n":"Dodge Durango GT","m":"Dodge","a":2022,"p":598000,"k":95171,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"nissan-frontier-platinum","n":"Nissan Frontier Platinum","m":"Nissan","a":2024,"p":618000,"k":57981,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"dodge-challenger-edicion-especial-black-top","n":"Dodge Challenger Edición Especial Black Top","m":"Dodge","a":2017,"p":498000,"k":66090,"c":"Deportivo","s":"Chachapa","d":false,"t":"automática"},{"i":"tesla-model-x-plaid","n":"Tesla Model X Plaid","m":"Tesla","a":2023,"p":1678000,"k":44375,"c":"SUV","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"bmw-m4-coupe-competition-2","n":"BMW M4 Coupé Competition","m":"BMW","a":2024,"p":1698000,"k":59745,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"mazda-3-i-grand-touring","n":"Mazda 3 i Grand Touring","m":"Mazda","a":2019,"p":298000,"k":null,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"dodge-ram-2500-crew-cab-r-t-4x4","n":"Dodge RAM 2500 Crew Cab R/T 4X4","m":"Dodge","a":2019,"p":678000,"k":null,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"freightliner-m2106-camion","n":"Freightliner M2106 Camión","m":"Freightliner","a":2017,"p":1458000,"k":null,"c":"Van y trabajo","s":"Chachapa","d":false,"t":"manual"},{"i":"nissan-pathfinder-platinum","n":"Nissan Pathfinder Platinum","m":"Nissan","a":2024,"p":858000,"k":26998,"c":"SUV","s":"Chachapa","d":false,"t":"automatica"},{"i":"subaru-brz-limited","n":"Subaru BRZ Limited","m":"Subaru","a":2024,"p":698000,"k":11994,"c":"Deportivo","s":"Lomas de Angelópolis","d":false,"t":"manual"},{"i":"nissan-frontier-pro-4x","n":"Nissan Frontier PRO 4X","m":"Nissan","a":2025,"p":918000,"k":12861,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"volkswagen-amarok-style","n":"Volkswagen Amarok Style","m":"Volkswagen","a":2024,"p":838000,"k":15838,"c":"Pick-up","s":"Chachapa","d":false,"t":"automatica"},{"i":"porsche-718-boxster-2-ptas","n":"Porsche 718 Boxster","m":"Porsche","a":2020,"p":1758000,"k":27020,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"chevrolet-suburban-high-country","n":"Chevrolet Suburban High Country","m":"Chevrolet","a":2021,"p":1358000,"k":98439,"c":"SUV","s":"Chachapa","d":false,"t":"automatica"},{"i":"jeep-rubicon-gladiator","n":"Jeep Rubicon Gladiator","m":"Jeep","a":2020,"p":1078000,"k":46492,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"jeep-wrangler-rubicon","n":"Jeep Wrangler Rubicon","m":"Jeep","a":2022,"p":878000,"k":66035,"c":"SUV","s":"Lomas de Angelópolis","d":false,"t":"automatica"},{"i":"audi-q5-sq5","n":"Audi Q5 SQ5","m":"Audi","a":2018,"p":598000,"k":61767,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"mazda-cx-30-sgt","n":"Mazda CX-30 SGT","m":"Mazda","a":2021,"p":428000,"k":51574,"c":"SUV","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"volkswagen-vento-startline","n":"Volkswagen Vento Startline","m":"Volkswagen","a":2021,"p":258000,"k":58990,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automatica"},{"i":"bmw-m240i-coupe","n":"BMW M240i Coupé","m":"BMW","a":2024,"p":1098000,"k":48204,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"chevrolet-tracker-ls","n":"Chevrolet Tracker LS","m":"Chevrolet","a":2024,"p":398000,"k":86076,"c":"SUV","s":"Chachapa","d":false,"t":"manual"},{"i":"ram-1500-longhorn","n":"RAM 1500 Longhorn","m":"RAM","a":2022,"p":1128000,"k":101686,"c":"Pick-up","s":"Chachapa","d":false,"t":"automatica"},{"i":"porsche-macan-s","n":"Porsche Macan S","m":"Porsche","a":2022,"p":1498000,"k":7804,"c":"SUV","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"toyota-corolla-se","n":"Toyota Corolla Sedán","m":"Toyota","a":2023,"p":458000,"k":34587,"c":"Sedán y hatchback","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"ford-f250-super-duty","n":"Ford F250 Super Duty","m":"Ford","a":2020,"p":1198000,"k":null,"c":"Pick-up","s":"","d":false,"t":"automatica"},{"i":"bmw-m2-performance","n":"BMW M2 Performance","m":"BMW","a":2024,"p":1888000,"k":null,"c":"Deportivo","s":"","d":true,"t":"automatica"},{"i":"porsche-718-cayman-s","n":"Porsche 718 Cayman S","m":"Porsche","a":2017,"p":1488000,"k":76825,"c":"Deportivo","s":"Lomas de Angelópolis","d":true,"t":"automática"},{"i":"chevrolet-cheyenne-z71","n":"Chevrolet Cheyenne Z71","m":"Chevrolet","a":2021,"p":898000,"k":46950,"c":"Pick-up","s":"Chachapa","d":false,"t":"automática"},{"i":"mercedes-benz-glc-300-3","n":"Mercedes-Benz GLC 300","m":"Mercedes-Benz","a":2016,"p":518000,"k":90408,"c":"SUV","s":"Chachapa","d":false,"t":"automática"},{"i":"mercedes-benz-glc300-2","n":"Mercedes-Benz GLC300","m":"Mercedes-Benz","a":2020,"p":978000,"k":56145,"c":"SUV","s":"Chachapa","d":false,"t":"automatica"},{"i":"bmw-320i","n":"BMW 320i","m":"BMW","a":2015,"p":378000,"k":132980,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"gmc-sierra","n":"GMC Sierra","m":"GMC","a":2020,"p":1298000,"k":42974,"c":"Pick-up","s":"Chachapa","d":false,"t":"automatica"},{"i":"ram-1500-hibrido","n":"RAM 1500 Híbrido","m":"RAM","a":2023,"p":848000,"k":9919,"c":"Pick-up","s":"Chachapa","d":false,"t":"automatica"},{"i":"audi-a3","n":"Audi A3","m":"Audi","a":2020,"p":428000,"k":57916,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"kia-sorento-2016","n":"Kia Sorento","m":"Kia","a":2016,"p":348000,"k":65000,"c":"SUV","s":"Chachapa","d":false,"t":"automatica"},{"i":"bmw-120i","n":"BMW 120i","m":"BMW","a":2019,"p":468000,"k":82439,"c":"Sedán y hatchback","s":"Chachapa","d":false,"t":"automática"},{"i":"toyota-sienna-hibrido","n":"Toyota Sienna Híbrido","m":"Toyota","a":2021,"p":798000,"k":67475,"c":"Van y trabajo","s":"Chachapa","d":false,"t":"automatica"},{"i":"toyota-prius","n":"Toyota Prius","m":"Toyota","a":2018,"p":278000,"k":135123,"c":"Sedán y hatchback","s":"Lomas de Angelópolis","d":false,"t":"automática"},{"i":"porsche-macan-turbo","n":"Porsche Macan Turbo","m":"Porsche","a":2017,"p":950000,"k":59180,"c":"SUV","s":"Lomas de Angelópolis","d":false,"t":"automática"}]</script>
+<script>
+(function () {
+  "use strict";
+  var WA = "522221246106";
+  var AUTOS = JSON.parse(document.getElementById("datos").textContent);
+  var porId = {}; AUTOS.forEach(function (a) { porId[a.i] = a; });
+  var $ = function (s) { return document.querySelector(s); };
+  var fmt = new Intl.NumberFormat("es-MX");
+  var dinero = function (n) { return "$" + fmt.format(Math.round(n)); };
+  var wa = function (t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  /* Crédito de Zenith (su propio cálculo): interés sobre el monto inicial, 1.9 % mensual; a 3 meses sin intereses. */
+  function corrida(precio, engancheP, meses) {
+    var enganche = Math.round(precio * engancheP / 100), monto = precio - enganche;
+    var tasa = meses <= 3 ? 0 : 1.9;
+    return { enganche: enganche, monto: monto, pago: Math.floor((monto + monto * tasa * meses / 100) / meses + 1e-6) };
+  }
+  var mensual = function (a) { return corrida(a.p, 30, 60).pago; };
+  function enlazar(root) {
+    (root || document).querySelectorAll(".js-wa").forEach(function (a) {
+      if (a.dataset.msg) a.href = wa(a.dataset.msg);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+
+  function tarjeta(a, lazy) {
+    var meta = [a.a, a.k ? fmt.format(a.k) + " km" : null, a.s].filter(Boolean).join(", ");
+    var msg = "Hola Zenith, quiero apartar el " + a.n + " " + a.a + " (" + dinero(a.p) + ") para Navidad.";
+    return '<article class="tarjeta"><div class="foto"><img src="/zenith/autos/' + a.i + '.webp" alt="' + esc(a.n + " " + a.a) + '" width="480" height="360"' + (lazy ? ' loading="lazy"' : "") + ' decoding="async">' +
+      (a.d ? '<span class="lazo">🎁 Ideal para regalo</span>' : "") + '</div><div class="info"><h3>' + esc(a.n) + '</h3><div class="meta">' + esc(meta) +
+      '</div><div class="precio">' + dinero(a.p) + '</div><div class="mes">Desde ' + dinero(mensual(a)) + ' al mes</div><div class="acc"><a class="ap js-wa" data-msg="' + esc(msg) +
+      '" href="#">Apartar</a><a class="ve" target="_blank" rel="noopener" href="https://www.zenithmotorspue.com/?auto=' + a.i + '">Ver fotos</a></div></div></article>';
+  }
+
+  /* Portada: los 4 recortes de Zenith, el ambiente toma el color de cada auto. */
+  var PORTADA = [
+    { id: "porsche-911-carrera-s", palabra: "911", tono: "178 196 214", alto: 555, corto: "Porsche 911 Carrera S" },
+    { id: "chevrolet-corvette-c8-stingray-performance", palabra: "C8", tono: "246 196 0", alto: 459, corto: "Corvette C8" },
+    { id: "bmw-m4-coupe-competition-2", palabra: "M4", tono: "255 104 28", alto: 574, corto: "BMW M4 Competition" },
+    { id: "dodge-charger-srt-hellcat-widebody-redeye", palabra: "HELLCAT", tono: "228 36 30", alto: 631, corto: "Charger Hellcat" }
+  ].filter(function (p) { return porId[p.id]; });
+  var actual = 0, reloj, sel = $("#selector");
+  function pintarSelector() {
+    sel.innerHTML = PORTADA.map(function (p, i) {
+      return '<button class="sel" type="button" data-i="' + i + '" aria-pressed="' + (i === actual) + '"><img src="/zenith/recortes/' + p.id + '-520.webp" alt="" width="520" height="' + Math.round(p.alto * 520 / 1100) + '" loading="lazy"><span>' + p.corto + '</span><i></i></button>';
+    }).join("");
+  }
+  function poner(i) {
+    actual = i; var p = PORTADA[i], a = porId[p.id], caja = $("#autoHero"), img = $("#heroImg");
+    caja.classList.add("fuera");
+    setTimeout(function () {
+      img.srcset = ["520", "780", "1100"].map(function (w) { return "/zenith/recortes/" + p.id + "-" + w + ".webp " + w + "w"; }).join(", ");
+      img.src = "/zenith/recortes/" + p.id + "-780.webp"; img.alt = a.n + " " + a.a; img.height = Math.round(p.alto * 780 / 1100);
+      document.documentElement.style.setProperty("--tono", p.tono);
+      $("#gigante").textContent = p.palabra;
+      $("#hAnio").textContent = a.a;
+      $("#hKm").textContent = a.k ? fmt.format(a.k) : "—";
+      $("#hMes").textContent = dinero(mensual(a)) + " al mes";
+      $("#hNombre").textContent = a.n;
+      $("#hPrecio").textContent = dinero(a.p);
+      $("#hEtq").textContent = "En piso hoy · " + (a.s || "Puebla");
+      $("#hVer").href = wa("Hola Zenith, quiero apartar el " + a.n + " " + a.a + " (" + dinero(a.p) + ") para Navidad.");
+      $("#hVer").target = "_blank";
+      caja.classList.remove("fuera");
+    }, 380);
+    pintarSelector();
+  }
+  sel.addEventListener("click", function (e) { var b = e.target.closest(".sel"); if (!b) return; clearInterval(reloj); poner(+b.dataset.i); });
+  pintarSelector(); poner(0);
+  reloj = setInterval(function () { poner((actual + 1) % PORTADA.length); }, 7000);
+
+  /* Desfile de recortes. */
+  var cinta = PORTADA.map(function (p) { var a = porId[p.id]; return '<figure><img src="/zenith/recortes/' + p.id + '-520.webp" alt="" width="520" height="' + Math.round(p.alto * 520 / 1100) + '" loading="lazy"><figcaption>' + esc(p.corto) + '<small>' + a.a + " · " + dinero(a.p) + '</small></figcaption></figure>'; }).join("");
+  $("#cinta").innerHTML = cinta + cinta + cinta + cinta;
+
+  /* Regalos por presupuesto: los más exclusivos de cada rango. */
+  function regalos(r) {
+    var lim = r.split("-").map(Number);
+    var lista = AUTOS.filter(function (a) { return a.p > lim[0] && a.p <= lim[1]; }).sort(function (x, y) { return (y.d - x.d) || (y.p - x.p); }).slice(0, 4);
+    $("#filaRegalos").innerHTML = lista.map(function (a) { return tarjeta(a, true); }).join("");
+    enlazar($("#filaRegalos"));
+  }
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () { document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("on"); }); t.classList.add("on"); regalos(t.dataset.r); });
+  });
+  regalos("0-400000");
+
+  /* Inventario completo. */
+  var estado = { c: "", q: "", tope: 0, orden: "exc", n: 16 };
+  function inventario() {
+    var lista = AUTOS.filter(function (a) {
+      return (!estado.c || a.c === estado.c) && (!estado.tope || a.p <= estado.tope) && (!estado.q || (a.n + " " + a.m).toLowerCase().indexOf(estado.q) > -1);
+    });
+    var ord = { exc: function (x, y) { return (y.d - x.d) || (y.p - x.p); }, bar: function (x, y) { return x.p - y.p; }, "new": function (x, y) { return y.a - x.a; }, km: function (x, y) { return (x.k || 9e9) - (y.k || 9e9); } };
+    lista.sort(ord[estado.orden]);
+    $("#malla").innerHTML = lista.slice(0, estado.n).map(function (a) { return tarjeta(a, true); }).join("");
+    enlazar($("#malla"));
+    $("#cuenta").textContent = lista.length + (lista.length === 1 ? " auto" : " autos");
+    $("#vacio").style.display = lista.length ? "none" : "block";
+    $("#verMas").style.display = lista.length > estado.n ? "" : "none";
+  }
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () { document.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); }); c.classList.add("on"); estado.c = c.dataset.c; estado.n = 16; inventario(); });
+  });
+  $("#q").addEventListener("input", function (e) { estado.q = e.target.value.trim().toLowerCase(); estado.n = 16; inventario(); });
+  $("#tope").addEventListener("change", function (e) { estado.tope = +e.target.value || 0; estado.n = 16; inventario(); });
+  $("#orden").addEventListener("change", function (e) { estado.orden = e.target.value; inventario(); });
+  $("#verMas").addEventListener("click", function () { estado.n += 16; inventario(); });
+  $("#total").textContent = AUTOS.length;
+  inventario();
+
+  /* Aguinaldo como enganche. */
+  var agAuto = $("#agAuto");
+  agAuto.innerHTML = AUTOS.slice().sort(function (x, y) { return (y.d - x.d) || (y.p - x.p); }).map(function (a) { return '<option value="' + a.i + '">' + esc(a.n + " " + a.a + " · " + dinero(a.p)) + "</option>"; }).join("");
+  function calcular() {
+    var a = porId[agAuto.value], pct = +$("#agEng").value, meses = +$("#agMeses").value, c = corrida(a.p, pct, meses);
+    $("#agEngTxt").textContent = dinero(c.enganche); $("#agPct").textContent = pct + " %";
+    $("#agPago").textContent = dinero(c.pago); $("#agPrecio").textContent = dinero(a.p); $("#agEnganche").textContent = dinero(c.enganche); $("#agMonto").textContent = dinero(c.monto);
+    $("#agWa").href = wa("Hola Zenith, quiero cotizar el " + a.n + " " + a.a + " con " + dinero(c.enganche) + " de enganche a " + meses + " meses (aprox. " + dinero(c.pago) + " al mes).");
+  }
+  ["agAuto", "agEng", "agMeses"].forEach(function (id) { $("#" + id).addEventListener("input", calcular); });
+  calcular();
+
+  $("#pedir").addEventListener("submit", function (e) {
+    e.preventDefault();
+    window.open(wa("Hola Zenith, busco un " + $("#pAuto").value.trim() + ($("#pPres").value.trim() ? ". Mi presupuesto es " + $("#pPres").value.trim() : "") + ". ¿Me ayudan a encontrarlo?"), "_blank", "noopener");
+  });
+  enlazar();
+
+  /* Cuenta regresiva: Nochebuena y, después, Reyes. */
+  function cuenta() {
+    var ahora = new Date(), y = ahora.getFullYear();
+    var metas = [[new Date(y, 11, 24, 20), "para Nochebuena"], [new Date(y + (ahora.getMonth() === 11 ? 1 : 0), 0, 6, 9), "para Reyes"]];
+    var m = metas.filter(function (x) { return x[0] > ahora; })[0] || metas[1];
+    var s = Math.max(0, (m[0] - ahora) / 1000);
+    $("#cd").textContent = Math.floor(s / 86400) + "d " + Math.floor(s % 86400 / 3600) + "h " + Math.floor(s % 3600 / 60) + "m " + m[1];
+  }
+  cuenta(); setInterval(cuenta, 30000);
+
+  /* Serie de luces del menú. */
+  function luces() {
+    var svg = $("#luces"), W = svg.parentNode.offsetWidth || 1000, col = ["#d4142f", "#e3b764", "#25c06a", "#ffffff", "#4aa8ff"], h = "";
+    var tramos = Math.max(4, Math.round(W / 70)), paso = W / tramos;
+    h += '<path d="M0 3 ' + Array.from({ length: tramos }, function (_, i) { return "Q" + (i * paso + paso / 2) + " 13 " + ((i + 1) * paso) + " 3"; }).join(" ") + '" stroke="#3a3a3e" stroke-width="1.4" fill="none"/>';
+    for (var i = 0; i < tramos * 2; i++) { var x = (i + .5) * paso / 2, yv = 3 + 10 * (1 - Math.pow((((x % paso) / paso) * 2 - 1), 2)), c = col[i % col.length];
+      h += '<circle class="foco" cx="' + x.toFixed(1) + '" cy="' + (yv + 3).toFixed(1) + '" r="3.3" fill="' + c + '" style="color:' + c + ';animation-delay:' + (i % 5) * .5 + 's"/>'; }
+    svg.setAttribute("viewBox", "0 0 " + W + " 20"); svg.innerHTML = h;
+  }
+  luces(); window.addEventListener("resize", luces);
+
+  /* Nieve. */
+  var cv = $("#nieve"), ctx = cv.getContext("2d"), copos = [], activa = !matchMedia("(prefers-reduced-motion: reduce)").matches, raf;
+  function medir() { cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; copos = Array.from({ length: Math.round(cv.width / 10) }, function () { return { x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2.2 + .6, v: Math.random() * .7 + .3, o: Math.random() * 6.28 }; }); }
+  function pintar() { ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = "rgba(255,255,255,.85)"; copos.forEach(function (c) { c.y += c.v; c.o += .01; c.x += Math.sin(c.o) * .35; if (c.y > cv.height) { c.y = -4; c.x = Math.random() * cv.width; } ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.283); ctx.fill(); }); raf = requestAnimationFrame(pintar); }
+  medir(); if (activa) pintar(); window.addEventListener("resize", medir);
+  var nb = $("#nieveBtn");
+  function etq() { nb.textContent = "❄ Nieve: " + (activa ? "sí" : "no"); nb.setAttribute("aria-pressed", activa); }
+  etq(); nb.addEventListener("click", function () { activa = !activa; if (activa) pintar(); else { cancelAnimationFrame(raf); ctx.clearRect(0, 0, cv.width, cv.height); } etq(); });
+
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>

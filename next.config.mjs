@@ -54,6 +54,10 @@ const nextConfig = {
         destination: "/autonacion/index.html",
       },
       {
+        source: "/webzenithmotors",
+        destination: "/zenith/index.html",
+      },
+      {
         source: "/farmacoscontinentales",
         destination: "/farmacoscontinentales/index.html",
       },
