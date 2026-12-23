@@ -91,6 +91,26 @@
   @keyframes barra { from { transform: scaleX(0); } }
   @media (max-width: 980px) { .hero .texto { grid-template-columns: 1fr; } .selector { overflow-x: auto; padding-bottom: 4px; } .sel { flex: 0 0 112px; } .d1 { display: none; } .escena { height: 300px; } }
 
+  /* Oferta de fin de año */
+  .oferta { padding: 70px 0; background: radial-gradient(60% 80% at 15% 0%, rgba(200,16,46,.35), transparent 70%), radial-gradient(50% 70% at 95% 100%, rgba(227,183,100,.18), transparent 70%), #100c0d; border-top: 1px solid rgba(200,16,46,.35); border-bottom: 1px solid rgba(200,16,46,.35); overflow: hidden; }
+  .of-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+  .oferta h2 { font-size: clamp(46px, 6.4vw, 88px); margin: 12px 0 18px; }
+  .terminos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+  .terminos div { padding: 16px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--linea); }
+  .terminos b { display: block; font-size: clamp(32px, 4vw, 46px); line-height: 1; color: #fff; }
+  .terminos span { font-size: 13px; color: var(--gris); }
+  .reloj { padding: 26px; border-radius: 24px; background: rgba(0,0,0,.35); border: 1px solid rgba(227,183,100,.35); text-align: center; }
+  .reloj .etiqueta { color: var(--oro); }
+  .digitos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 8px; }
+  .digitos div { padding: 14px 4px 10px; border-radius: 14px; background: #fff; color: var(--tinta); }
+  .digitos b { display: block; font-size: clamp(40px, 5vw, 64px); line-height: .95; font-variant-numeric: tabular-nums; }
+  .digitos span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gris2); }
+  .reloj p { font-size: 14px; color: var(--gris); }
+  .reloj .btn { margin-top: 16px; }
+  .sello { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(31,174,91,.14); color: #1a8f4c; }
+  .sello.no { background: rgba(15,15,17,.06); color: var(--gris2); }
+  @media (max-width: 900px) { .of-grid { grid-template-columns: 1fr; } .terminos div { padding: 12px; } }
+
   /* Desfile */
   .desfile { padding: 90px 0 30px; overflow: hidden; }
   .desfile h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; max-width: 760px; }
@@ -213,7 +233,7 @@
 </head>
 <body>
 
-<div class="temporada">🎄 <b>Edición Navidad:</b> aparta desde $5,000 y estrena antes de las fiestas <span class="cd" id="cd">…</span></div>
+<div class="temporada">🎄 <b>Oferta de fin de año:</b> 40% de enganche y hasta 60 meses al 1.9% mensual <span class="cd" id="cd">…</span></div>
 
 <header class="nav">
   <div class="pastilla">
@@ -251,13 +271,34 @@
       <div>
         <span class="etiqueta" id="hEtq">En piso hoy · Chachapa</span>
         <h1 class="display">Estrénalo antes <span class="oro">de Nochebuena.</span></h1>
-        <p class="lead"><span id="hNombre">Porsche 911 Carrera S</span> en <b id="hPrecio">$3,288,000</b>. Apártalo desde $5,000, agenda tu prueba de manejo y llévatelo con moño.</p>
+        <p class="lead"><span id="hNombre">Porsche 911 Carrera S</span> en <b id="hPrecio">$3,288,000</b>. Con la oferta de fin de año: 40% de enganche y hasta 60 meses al 1.9% mensual. Apártalo desde $5,000 y llévatelo con moño.</p>
         <div class="ctas">
           <a class="btn btn-blanco" id="hVer" href="#">Apartar este auto →</a>
           <a class="btn btn-linea" href="#regalos">Ver regalos</a>
         </div>
       </div>
       <div class="selector" id="selector" aria-label="Autos en portada"></div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta" id="oferta">
+  <div class="marco of-grid">
+    <div class="rv">
+      <span class="etiqueta" style="color:var(--oro)">Oferta de fin de año · válida hasta el 6 de enero</span>
+      <h2 class="display">Estrena con<br><span class="oro">40% de enganche.</span></h2>
+      <p style="color:var(--gris);max-width:520px">Llévate tu auto con 40% de enganche y págalo hasta en 60 meses, con tasa de 1.9% mensual.</p>
+      <div class="terminos">
+        <div><b class="display">40%</b><span>de enganche</span></div>
+        <div><b class="display">60</b><span>meses máximo</span></div>
+        <div><b class="display">1.9%</b><span>tasa mensual</span></div>
+      </div>
+    </div>
+    <div class="reloj rv" id="reloj">
+      <span class="etiqueta">La oferta termina en</span>
+      <div class="digitos"><div><b id="oD">00</b><span>Días</span></div><div><b id="oH">00</b><span>Horas</span></div><div><b id="oM">00</b><span>Min</span></div><div><b id="oS">00</b><span>Seg</span></div></div>
+      <p id="oNota">Hasta el martes 6 de enero de 2027 a las 23:59 h.</p>
+      <a class="btn btn-rojo js-wa" data-msg="Hola Zenith, quiero aprovechar la oferta de fin de año: 40% de enganche y hasta 60 meses al 1.9% mensual." href="#">Aprovechar la oferta →</a>
     </div>
   </div>
 </section>
@@ -320,13 +361,13 @@
 
 <section class="aguinaldo claro" id="aguinaldo">
   <div class="marco">
-    <div class="cabeza rv"><h2 class="display">Tu aguinaldo,<br>tu enganche</h2><p>Mueve el enganche y ve cuánto pagarías al mes con el crédito de Zenith. Te mandamos la cotización formal por WhatsApp.</p></div>
+    <div class="cabeza rv"><h2 class="display">Tu aguinaldo,<br>tu enganche</h2><p>Mueve el enganche y ve cuánto pagarías al mes. Con la oferta de fin de año: 40% de enganche, hasta 60 meses al 1.9% mensual. Te mandamos la cotización formal por WhatsApp.</p></div>
     <div class="ag-caja rv">
       <div>
         <label for="agAuto">Auto</label>
         <select id="agAuto"></select>
         <label for="agEng">Enganche: <b id="agEngTxt"></b> (<span id="agPct"></span>)</label>
-        <input id="agEng" type="range" min="10" max="70" step="5" value="30">
+        <input id="agEng" type="range" min="10" max="70" step="5" value="40">
         <label for="agMeses">Plazo</label>
         <select id="agMeses"><option value="3">3 meses sin intereses</option><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48">48 meses</option><option value="60" selected>60 meses</option></select>
       </div>
@@ -338,6 +379,7 @@
           <li>Enganche <b id="agEnganche"></b></li>
           <li>Monto a financiar <b id="agMonto"></b></li>
         </ul>
+        <span class="sello" id="agSello"></span><br>
         <a class="btn btn-blanco js-wa" id="agWa" style="margin-top:20px" href="#">Pedir mi cotización →</a>
         <small>Tasa de 1.9 % mensual sobre el monto a financiar; a 3 meses, sin intereses. Sin comisión por apertura. No incluye seguro. Cálculo ilustrativo, sujeto a aprobación.</small>
       </div>
@@ -410,6 +452,7 @@
 (function () {
   "use strict";
   var WA = "522221246106";
+  var FIN_OFERTA = new Date("2027-01-06T23:59:59-06:00").getTime();
   var AUTOS = JSON.parse(document.getElementById("datos").textContent);
   var porId = {}; AUTOS.forEach(function (a) { porId[a.i] = a; });
   var $ = function (s) { return document.querySelector(s); };
@@ -424,7 +467,7 @@
     var tasa = meses <= 3 ? 0 : 1.9;
     return { enganche: enganche, monto: monto, pago: Math.floor((monto + monto * tasa * meses / 100) / meses + 1e-6) };
   }
-  var mensual = function (a) { return corrida(a.p, 30, 60).pago; };
+  var mensual = function (a) { return corrida(a.p, 40, 60).pago; }; /* «Desde»: oferta de fin de año, 40 % de enganche a 60 meses */
   function enlazar(root) {
     (root || document).querySelectorAll(".js-wa").forEach(function (a) {
       if (a.dataset.msg) a.href = wa(a.dataset.msg);
@@ -525,6 +568,9 @@
     var a = porId[agAuto.value], pct = +$("#agEng").value, meses = +$("#agMeses").value, c = corrida(a.p, pct, meses);
     $("#agEngTxt").textContent = dinero(c.enganche); $("#agPct").textContent = pct + " %";
     $("#agPago").textContent = dinero(c.pago); $("#agPrecio").textContent = dinero(a.p); $("#agEnganche").textContent = dinero(c.enganche); $("#agMonto").textContent = dinero(c.monto);
+    var aplica = pct >= 40 && meses <= 60 && Date.now() < FIN_OFERTA;
+    $("#agSello").textContent = aplica ? "✓ Con la oferta de fin de año" : "Oferta de fin de año: desde 40% de enganche";
+    $("#agSello").className = "sello" + (aplica ? "" : " no");
     $("#agWa").href = wa("Hola Zenith, quiero cotizar el " + a.n + " " + a.a + " con " + dinero(c.enganche) + " de enganche a " + meses + " meses (aprox. " + dinero(c.pago) + " al mes).");
   }
   ["agAuto", "agEng", "agMeses"].forEach(function (id) { $("#" + id).addEventListener("input", calcular); });
@@ -536,15 +582,16 @@
   });
   enlazar();
 
-  /* Cuenta regresiva: Nochebuena y, después, Reyes. */
+  /* Cuenta regresiva de la oferta de fin de año (hasta el 6 de enero de 2027, 23:59 h de Puebla). */
+  var dos = function (n) { return (n < 10 ? "0" : "") + n; };
   function cuenta() {
-    var ahora = new Date(), y = ahora.getFullYear();
-    var metas = [[new Date(y, 11, 24, 20), "para Nochebuena"], [new Date(y + (ahora.getMonth() === 11 ? 1 : 0), 0, 6, 9), "para Reyes"]];
-    var m = metas.filter(function (x) { return x[0] > ahora; })[0] || metas[1];
-    var s = Math.max(0, (m[0] - ahora) / 1000);
-    $("#cd").textContent = Math.floor(s / 86400) + "d " + Math.floor(s % 86400 / 3600) + "h " + Math.floor(s % 3600 / 60) + "m " + m[1];
+    var s = Math.max(0, Math.floor((FIN_OFERTA - Date.now()) / 1000));
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sg = s % 60;
+    $("#oD").textContent = dos(d); $("#oH").textContent = dos(h); $("#oM").textContent = dos(m); $("#oS").textContent = dos(sg);
+    $("#cd").textContent = s ? "Termina en " + d + "d " + h + "h " + m + "m" : "Terminó";
+    if (!s) { $("#oNota").textContent = "La oferta de fin de año terminó el 6 de enero."; clearInterval(tic); }
   }
-  cuenta(); setInterval(cuenta, 30000);
+  var tic = setInterval(cuenta, 1000); cuenta();
 
   /* Serie de luces del menú. */
   function luces() {
