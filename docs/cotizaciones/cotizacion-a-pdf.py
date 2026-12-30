@@ -1,5 +1,5 @@
 """Genera el PDF de una cotización web servida en local.
-Uso: python3 cotizacion-a-pdf.py <url> <salida.pdf> [carpeta con node_modules/@fontsource]
+Uso: python3 cotizacion-a-pdf.py <url> <salida.pdf> [carpeta con node_modules/@fontsource] [nombre del cliente]
 La carpeta de fuentes solo hace falta si no hay acceso a Google Fonts. Requiere playwright."""
 import base64, glob, re, sys
 from playwright.sync_api import sync_playwright
@@ -24,6 +24,9 @@ if __name__ == "__main__":
         g.goto(url, timeout=90000)
         if len(sys.argv) > 3:
             g.add_style_tag(content=fuentes(sys.argv[3]))
+        if len(sys.argv) > 4:
+            g.evaluate("""n => { const d = document.querySelector('[data-cliente]');
+                d.textContent = 'Preparada para'; d.nextElementSibling.textContent = n; }""", sys.argv[4])
         g.emulate_media(media="print")
         g.wait_for_timeout(2500)
         g.evaluate("document.fonts.ready")

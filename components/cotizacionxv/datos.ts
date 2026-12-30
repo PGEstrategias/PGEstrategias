@@ -16,16 +16,17 @@ export type Cotizacion = {
   invitacion: { titulo: string; texto: string };
 };
 
-/* Datos del evento. Cámbialos aquí para personalizar la cotización. */
+/* Datos del evento. El nombre del cliente no va aquí (el repositorio es
+   público): se agrega al generar el PDF con cotizacion-a-pdf.py. */
 export const EVENTO = {
   emision: "30 de diciembre de 2026",
-  quinceanera: "Por confirmar",
-  fecha: "Por confirmar",
-  lugar: "Por confirmar",
-  anticipo: "Por confirmar",
-  entrega: "Por confirmar",
-  vigencia: "Por confirmar",
+  fecha: "27 de agosto de 2027",
+  lugar: "Ex Hacienda San Bartolo",
+  finiquito: "7 de agosto de 2027",
 };
+
+/* WhatsApp de PG Estrategias (el mismo de lib/site.ts). */
+export const WHATSAPP = { numero: "522218417356", texto: "221 841 7356" };
 
 export const IVA = 0.16;
 export const pesos = (n: number) =>
@@ -78,7 +79,7 @@ export const COTIZACIONES: Record<Cotizacion["id"], Cotizacion> = {
     ],
     invitacion: {
       titulo: "Invitación digital con 50% de descuento",
-      texto: "Al contratar Esencia. Por ejemplo, el paquete Básico baja de $2,999 a $1,499.50, sin IVA.",
+      texto: "Al contratar Esencia. El paquete Básico baja de $2,999 a $1,499.50, sin IVA.",
     },
   },
   eterna: {
@@ -129,7 +130,7 @@ export const COTIZACIONES: Record<Cotizacion["id"], Cotizacion> = {
     ],
     invitacion: {
       titulo: "Invitación digital de regalo",
-      texto: "Incluida en Eterna, para enviarla por correo o WhatsApp.",
+      texto: "Paquete Básico, con valor de $2,999: página con fotos, historia, música, mapas y código de vestimenta; confirmaciones ordenadas en Excel y pase digital. Lista para enviarla por correo o WhatsApp.",
     },
   },
 };
@@ -143,5 +144,5 @@ export const COMPARATIVA: [string, string, string][] = [
   ["Cineminuto", "Hasta 120 seg", "Hasta 120 seg"],
   ["Fotografías", "400", "500"],
   ["Photobook impreso", "No incluido", "Incluido"],
-  ["Invitación digital", "50% de descuento", "De regalo"],
+  ["Invitación digital Básica", "50% de descuento", "De regalo"],
 ];

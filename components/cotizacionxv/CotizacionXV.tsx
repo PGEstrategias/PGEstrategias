@@ -1,8 +1,8 @@
 import Logo from "@/components/Logo";
 import { PROCESO } from "@/components/eventfilms/data";
 import WhatsAppIcon from "@/components/bodas/WhatsAppIcon";
-import { EMAIL, GOLD, MARCA_LABEL, WHATSAPP_DISPLAY, whatsappUrl } from "@/components/bodas/contacto";
-import { COMPARATIVA, COTIZACIONES, EVENTO, IVA, pesos, type Cotizacion } from "./datos";
+import { EMAIL, GOLD, MARCA_LABEL } from "@/components/bodas/contacto";
+import { COMPARATIVA, COTIZACIONES, EVENTO, IVA, WHATSAPP, pesos, type Cotizacion } from "./datos";
 import s from "./cotizacion.module.css";
 
 const BODA = "https://myweddingbook.vercel.app/";
@@ -12,7 +12,10 @@ const IMG = "/cotizacionxv";
 export default function CotizacionXV({ c }: { c: Cotizacion }) {
   const iva = c.precio * IVA;
   const otra = COTIZACIONES[c.id === "esencia" ? "eterna" : "esencia"];
-  const wa = whatsappUrl(`Hola, me interesa el paquete ${c.nombre} (${pesos(c.precio)} MXN + IVA) para unos XV años.`);
+  const mitad = (c.precio + iva) / 2;
+  const wa = `https://wa.me/${WHATSAPP.numero}?text=${encodeURIComponent(
+    `Hola, me interesa el paquete ${c.nombre} (${pesos(c.precio)} MXN + IVA) para los XV años del ${EVENTO.fecha}.`,
+  )}`;
 
   return (
     <main className={s.root}>
@@ -36,7 +39,7 @@ export default function CotizacionXV({ c }: { c: Cotizacion }) {
           </a>
         </div>
         <dl className={s.evento}>
-          <div><dt>Quinceañera</dt><dd>{EVENTO.quinceanera}</dd></div>
+          <div><dt data-cliente>Evento</dt><dd>XV años</dd></div>
           <div><dt>Fecha</dt><dd>{EVENTO.fecha}</dd></div>
           <div><dt>Lugar</dt><dd>{EVENTO.lugar}</dd></div>
         </dl>
@@ -166,12 +169,12 @@ export default function CotizacionXV({ c }: { c: Cotizacion }) {
           </ol>
           <h2>Aparta tu fecha</h2>
           <dl className={s.cond}>
-            <div><dt>Anticipo</dt><dd>{EVENTO.anticipo}</dd></div>
-            <div><dt>Tiempo de entrega</dt><dd>{EVENTO.entrega}</dd></div>
-            <div><dt>Vigencia</dt><dd>{EVENTO.vigencia}</dd></div>
+            <div><dt>Anticipo del 50%</dt><dd>{pesos(mitad)}</dd><dd>Con IVA, para apartar la fecha.</dd></div>
+            <div><dt>Finiquito</dt><dd>{pesos(mitad)}</dd><dd>Con IVA, 20 días antes del evento: a más tardar el {EVENTO.finiquito}.</dd></div>
+            <div><dt>Entrega del video</dt><dd>3 meses aprox.</dd><dd>Después del evento.</dd></div>
           </dl>
-          <p className={s.intro}>Mándanos la fecha, el lugar y el horario. Con eso confirmamos disponibilidad.</p>
-          <a href={wa} className={s.btn}><WhatsAppIcon /> WhatsApp {WHATSAPP_DISPLAY}</a>
+          <p className={s.intro}>Escríbenos para confirmar disponibilidad y apartar el {EVENTO.fecha}.</p>
+          <a href={wa} className={s.btn}><WhatsAppIcon /> WhatsApp {WHATSAPP.texto}</a>
           <p className={s.pie}>{EMAIL} · pgestrategias.com/eventfilms</p>
         </div>
       </section>
