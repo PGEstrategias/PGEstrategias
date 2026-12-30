@@ -18,7 +18,7 @@ export default function CotizacionXV({ c }: { c: Cotizacion }) {
     <main className={s.root}>
       {/* Portada */}
       <section className={s.portada}>
-        <img src={`${IMG}/portada.webp`} alt="" className={s.portadaFoto} />
+        <img src={`${IMG}/portada.jpg`} alt="" className={s.portadaFoto} />
         <div className={s.portadaVelo} />
         <header className={s.barra}>
           <Logo size={30} tone="cream" accent={GOLD} label={MARCA_LABEL} />
@@ -118,11 +118,11 @@ export default function CotizacionXV({ c }: { c: Cotizacion }) {
             página propia, lista para ver y compartir.
           </p>
           <a href={BODA} target="_blank" rel="noopener noreferrer" className={s.marco}>
-            <img src={`${IMG}/boda-coleccion.webp`} alt="Página de la boda de Marlene y Rahul, con su película en dos episodios y su galería" />
+            <img src={`${IMG}/boda-coleccion.jpg`} alt="Página de la boda de Marlene y Rahul, con su película en dos episodios y su galería" />
           </a>
           <div className={s.par}>
-            <img src={`${IMG}/boda-novios.webp`} alt="Los novios celebrando en la pista" loading="eager" />
-            <img src={`${IMG}/boda-fiesta.webp`} alt="Fila de invitados bailando con confeti en el piso" loading="eager" />
+            <img src={`${IMG}/boda-novios.jpg`} alt="Los novios celebrando en la pista" loading="eager" />
+            <img src={`${IMG}/boda-fiesta.jpg`} alt="Fila de invitados bailando con confeti en el piso" loading="eager" />
           </div>
           <a href={BODA} target="_blank" rel="noopener noreferrer" className={s.liga}>Ver el trabajo completo: myweddingbook.vercel.app</a>
         </div>
@@ -143,7 +143,7 @@ export default function CotizacionXV({ c }: { c: Cotizacion }) {
               ["invitacion-confirmar", "La confirmación", "Formulario para confirmar asistencia"],
             ].map(([f, t, alt]) => (
               <figure key={f}>
-                <img src={`${IMG}/${f}.webp`} alt={alt} />
+                <img src={`${IMG}/${f}.jpg`} alt={alt} />
                 <figcaption>{t}</figcaption>
               </figure>
             ))}

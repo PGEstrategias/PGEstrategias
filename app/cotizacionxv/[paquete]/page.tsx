@@ -23,7 +23,7 @@ export function generateMetadata({ params }: Props): Metadata {
     title,
     description,
     robots: { index: false, follow: false, nocache: true },
-    openGraph: { title, description, type: "website", locale: "es_MX", siteName: "PG Event Films", images: ["/cotizacionxv/boda-coleccion.webp"] },
+    openGraph: { title, description, type: "website", locale: "es_MX", siteName: "PG Event Films", images: ["/cotizacionxv/boda-coleccion.jpg"] },
   };
 }
 
