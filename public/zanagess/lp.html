@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale Mexican Carrots · ZANA-GESS · McAllen, TX</title>
+<meta name="description" content="Landing demo for ZANA-GESS: wholesale Mexican carrots graded by size, PrimusGFS certified, distributed from McAllen, Texas.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E0B09">
+<link rel="icon" type="image/png" href="/zanagess/mascota-conejo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // Landing para anuncios en Estados Unidos: inglés por defecto, ?lang=es para español.
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    document.documentElement.lang = q === "es" ? "es" : "en";
+  })();
+</script>
+<style>
+  :root { --ink:#0E0B09; --ink2:#18130F; --line:rgba(246,239,227,.12); --cream:#F6EFE3; --mute:#B9AE9F; --carrot:#FF7A1A; --red:#E3241B; --leaf:#5C9A45;
+    --fd:"Bricolage Grotesque",system-ui,sans-serif; --fb:"Hanken Grotesk",system-ui,sans-serif; --fm:"Space Mono",ui-monospace,monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ink); color: var(--cream); font: 400 17px/1.6 var(--fb); overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--fd); font-weight: 800; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
+  .k { font-family: var(--fm); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--carrot); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; font-family: var(--fm); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: transform .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-o { background: var(--carrot); color: var(--ink); }
+  .btn-g { border: 1px solid var(--line); }
+  .btn svg { width: 18px; height: 18px; }
+  :focus-visible { outline: 3px solid var(--carrot); outline-offset: 3px; }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+  .bar img { height: 28px; width: auto; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang a { padding: 6px 12px; border-radius: 999px; font-family: var(--fm); font-size: 12px; font-weight: 700; color: var(--mute); }
+  html[lang="en"] .lang [data-l="en"], html[lang="es"] .lang [data-l="es"] { background: var(--cream); color: var(--ink); }
+
+  .hero { position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: url(/zanagess/carrots-premium.webp) center/cover; opacity: .35; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 30%, rgba(14,11,9,.55)); }
+  .hero .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 40px 0 80px; }
+  .hero h1 { font-size: clamp(44px, 6.6vw, 92px); margin: 16px 0 20px; }
+  .hero h1 em { font-style: normal; color: var(--carrot); }
+  .hero p { color: #E6DCCD; font-size: clamp(17px, 1.6vw, 20px); max-width: 560px; }
+  .ticks { list-style: none; display: grid; gap: 10px; margin: 24px 0 30px; }
+  .ticks li { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+  .ticks li::before { content: "✓"; width: 24px; height: 24px; border-radius: 50%; background: var(--leaf); display: grid; place-items: center; font-size: 13px; flex: none; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { background: rgba(24,19,15,.92); border: 1px solid var(--line); border-radius: 22px; padding: 28px; backdrop-filter: blur(6px); }
+  .card h2 { font-size: 30px; margin: 8px 0 14px; }
+  .card address { font-style: normal; color: var(--mute); margin-bottom: 18px; }
+  .card .btn { width: 100%; margin-top: 10px; }
+  .card small { display: block; margin-top: 14px; color: var(--mute); font-size: 13px; text-align: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; padding-bottom: 56px; } }
+
+  .trust { background: var(--red); padding: 22px 0; }
+  .trust .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; font-family: var(--fd); font-weight: 800; text-transform: uppercase; font-size: clamp(16px, 2vw, 22px); }
+
+  section { padding: clamp(64px, 9vw, 110px) 0; }
+  section h2 { font-size: clamp(34px, 5vw, 62px); margin: 12px 0 34px; }
+  .sizes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .size { background: var(--ink2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .size .im { background: #000; aspect-ratio: 1; display: grid; place-items: center; padding: 12px; }
+  .size .im img { max-height: 100%; width: auto; }
+  .size div:last-child { padding: 12px 14px 16px; }
+  .size b { font-family: var(--fd); font-size: 18px; text-transform: uppercase; display: block; }
+  .size span { font-size: 13px; color: var(--mute); }
+  @media (max-width: 900px) { .sizes { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 520px) { .sizes { grid-template-columns: repeat(2, 1fr); } }
+
+  .why { background: var(--ink2); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .why-grid article { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--ink); }
+  .why-grid img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .why-grid div { padding: 20px; }
+  .why-grid h3 { font-size: 22px; margin-bottom: 8px; }
+  .why-grid p { color: var(--mute); font-size: 15px; }
+  @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
+
+  .cta { background: var(--carrot); color: var(--ink); text-align: center; }
+  .cta .k { color: var(--ink); }
+  .cta p { max-width: 620px; margin: 0 auto 28px; font-size: 18px; color: #3B2716; }
+  .cta .btns { justify-content: center; }
+  .cta .btn-g { border-color: rgba(14,11,9,.35); }
+  .cta .btn-dark { background: var(--ink); color: var(--cream); }
+
+  footer { padding: 28px 0 40px; font-family: var(--fm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: var(--carrot); }
+  @media (max-width: 480px) { .btn { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="wrap bar">
+  <img src="/zanagess/logo-zanagess.png" alt="ZANA-GESS" width="166" height="28">
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <a href="?lang=en" data-l="en" lang="en">EN</a>
+    <a href="?lang=es" data-l="es" lang="es">ES</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="k"><span class="en">Wholesale · Retail · Food service</span><span class="es">Mayoreo · Retail · Food service</span></span>
+      <h1>
+        <span class="en">Mexican carrots,<br><em>graded by size,</em><br>from McAllen, TX.</span>
+        <span class="es">Zanahoria mexicana,<br><em>por calibre,</em><br>desde McAllen, TX.</span>
+      </h1>
+      <p>
+        <span class="en">Grown and packed by ZANA-GESS on our own farm in Huamantla, Mexico, and distributed across the border from our McAllen, Texas location.</span>
+        <span class="es">Cultivada y envasada por ZANA-GESS en tierras propias de Huamantla, México, y distribuida desde nuestro punto en McAllen, Texas.</span>
+      </p>
+      <ul class="ticks">
+        <li><span class="en">PrimusGFS certified</span><span class="es">Certificación PrimusGFS</span></li>
+        <li><span class="en">Blue Book Services member</span><span class="es">Respaldo Blue Book Services</span></li>
+        <li><span class="en">Six sizes for every market</span><span class="es">Seis calibres para cada mercado</span></li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-o js-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          <span class="en">Get a quote</span><span class="es">Cotizar</span>
+        </a>
+        <a class="btn btn-g" href="#sizes"><span class="en">See sizes</span><span class="es">Ver calibres</span></a>
+      </div>
+    </div>
+    <aside class="card">
+      <span class="k">USA · <span class="en">Distribution</span><span class="es">Distribución</span></span>
+      <h2>McAllen, Texas</h2>
+      <address>2101 W Military Hwy J-1, J-2<br>McAllen, TX 78503</address>
+      <a class="btn btn-o" href="tel:+19566275860">☏ (956) 627-5860</a>
+      <a class="btn btn-g js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <small><span class="en">Tell us size, volume and city. We reply with price and availability.</span><span class="es">Dinos calibre, volumen y ciudad. Te respondemos con precio y disponibilidad.</span></small>
+    </aside>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <span>PrimusGFS</span><span>Blue Book Services</span><span>Huamantla, MX</span><span>McAllen, TX</span>
+  </div>
+</div>
+
+<section id="sizes">
+  <div class="wrap">
+    <span class="k"><span class="en">Our sizes</span><span class="es">Calibres</span></span>
+    <h2><span class="en">Six sizes, one quality</span><span class="es">Seis calibres, una calidad</span></h2>
+    <div class="sizes">
+      <div class="size"><div class="im"><img src="/zanagess/prod-medianas.webp" alt="" loading="lazy"></div><div><b>Medianas</b><span class="en">Medium · 12–17 cm</span><span class="es">12–17 cm de largo</span></div></div>
+      <div class="size"><div class="im"><img src="/zanagess/prod-lenas.webp" alt="" loading="lazy"></div><div><b>Leñas</b><span class="en">Large · XL</span><span class="es">Grande · XL</span></div></div>
+      <div class="size"><div class="im"><img src="/zanagess/prod-perica.webp" alt="" loading="lazy"></div><div><b>Perica</b><span class="en">Curved · value</span><span class="es">Curva · accesible</span></div></div>
+      <div class="size"><div class="im"><img src="/zanagess/prod-polvo-chico.webp" alt="" loading="lazy"></div><div><b>Polvo chico</b><span class="en">Small · tender</span><span class="es">Chico · tierna</span></div></div>
+      <div class="size"><div class="im"><img src="/zanagess/prod-polvo-grande.webp" alt="" loading="lazy"></div><div><b>Polvo grande</b><span class="en">Intermediate</span><span class="es">Intermedio</span></div></div>
+      <div class="size"><div class="im"><img src="/zanagess/prod-quebradas.webp" alt="" loading="lazy"></div><div><b>Quebradas</b><span class="en">Broken · processing</span><span class="es">Cortas · proceso</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <span class="k"><span class="en">Why ZANA-GESS</span><span class="es">Por qué ZANA-GESS</span></span>
+    <h2><span class="en">From our field to your dock</span><span class="es">De nuestro campo a tu andén</span></h2>
+    <div class="why-grid">
+      <article><img src="/zanagess/field-aerial.webp" alt="" loading="lazy"><div><h3><span class="en">Our own farm</span><span class="es">Cultivo propio</span></h3><p><span class="en">Grown in Huamantla, Tlaxcala from selected seed for even size, color and sweetness.</span><span class="es">Cultivo en Huamantla, Tlaxcala, con semilla seleccionada para calibre, color y dulzor parejos.</span></p></div></article>
+      <article><img src="/zanagess/proc-3.webp" alt="" loading="lazy"><div><h3><span class="en">Graded and packed</span><span class="es">Seleccionada y envasada</span></h3><p><span class="en">Washed, polished and belt-graded in our plant, then packed by size with traceability.</span><span class="es">Lavada, pulida y seleccionada en banda en nuestra planta, y envasada por calibre con trazabilidad.</span></p></div></article>
+      <article><img src="/zanagess/proc-6.webp" alt="" loading="lazy"><div><h3><span class="en">Texas distribution</span><span class="es">Distribución en Texas</span></h3><p><span class="en">Our McAllen location handles cross-border distribution into the United States.</span><span class="es">Nuestro punto en McAllen atiende la distribución transfronteriza hacia Estados Unidos.</span></p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="k"><span class="en">Ready to order?</span><span class="es">¿Listo para pedir?</span></span>
+    <h2><span class="en">Get today's price</span><span class="es">Pide el precio de hoy</span></h2>
+    <p><span class="en">Send us the size, volume and delivery city. Our team answers in English or Spanish.</span><span class="es">Envíanos calibre, volumen y ciudad de entrega. Te atendemos en español o inglés.</span></p>
+    <div class="btns">
+      <a class="btn btn-dark js-wa" href="#" target="_blank" rel="noopener"><span class="en">Quote on WhatsApp</span><span class="es">Cotizar por WhatsApp</span></a>
+      <a class="btn btn-g" href="tel:+19566275860">☏ (956) 627-5860</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ZANA-GESS</span>
+    <span><span class="en">Demo landing by</span><span class="es">Landing demo por</span> <a href="https://www.pgestrategias.com" target="_blank" rel="noopener">PG Estrategias</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var en = document.documentElement.lang === "en";
+    var msg = en ? "Hi ZANA-GESS, I saw your page and I'd like a quote for carrots in the US." : "Hola ZANA-GESS, vi su página y quiero cotizar zanahoria para Estados Unidos.";
+    document.querySelectorAll(".js-wa").forEach(function (a) { a.href = "https://wa.me/525556008394?text=" + encodeURIComponent(msg); });
+    if (!en) document.title = "Zanahoria mexicana al mayoreo · ZANA-GESS · McAllen, TX";
+  })();
+</script>
+</body>
+</html>

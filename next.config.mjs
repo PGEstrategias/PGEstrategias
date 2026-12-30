@@ -58,6 +58,18 @@ const nextConfig = {
         destination: "/zenith/index.html",
       },
       {
+        source: "/webzanagess",
+        destination: "/zanagess/index.html",
+      },
+      {
+        source: "/lpzanagess",
+        destination: "/zanagess/lp.html",
+      },
+      {
+        source: "/propuestazanagess",
+        destination: "/propuesta-zanagess.html",
+      },
+      {
         source: "/farmacoscontinentales",
         destination: "/farmacoscontinentales/index.html",
       },

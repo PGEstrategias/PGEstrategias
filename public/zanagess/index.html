@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZANA-GESS · Zanahoria mexicana seleccionada por calibre</title>
+<meta name="description" content="Demo de sitio web bilingüe para ZANA-GESS: zanahoria 100% mexicana de Huamantla, Tlaxcala, con venta en la Central de Abastos CDMX y distribución desde McAllen, Texas.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E0B09">
+<link rel="icon" type="image/png" href="/zanagess/mascota-conejo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // Idioma antes de pintar: ?lang= > elección guardada > idioma del navegador.
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var s = null; try { s = localStorage.getItem("zg-lang"); } catch (e) {}
+    var l = q || s || ((navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+    document.documentElement.lang = l === "en" ? "en" : "es";
+  })();
+</script>
+<style>
+  :root {
+    --ink: #0E0B09; --ink2: #18130F; --line: rgba(246,239,227,.12);
+    --cream: #F6EFE3; --mute: #B9AE9F; --carrot: #FF7A1A; --red: #E3241B; --leaf: #5C9A45;
+    --r: 18px;
+    --fd: "Bricolage Grotesque", system-ui, sans-serif;
+    --fb: "Hanken Grotesk", system-ui, sans-serif;
+    --fm: "Space Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ink); color: var(--cream); font: 400 17px/1.6 var(--fb); overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
+  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .mono { font-family: var(--fm); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--carrot); font-family: var(--fm); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+  h1, h2, h3 { font-family: var(--fd); font-weight: 800; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
+  h2 { font-size: clamp(36px, 5.4vw, 72px); margin: 14px 0 18px; }
+  h3 { font-size: 24px; }
+  .lead { color: var(--mute); font-size: clamp(17px, 1.6vw, 20px); max-width: 640px; }
+  section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-family: var(--fm); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border: 0; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-o { background: var(--carrot); color: var(--ink); }
+  .btn-r { background: var(--red); color: #fff; }
+  .btn-g { background: transparent; color: var(--cream); border: 1px solid var(--line); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  :focus-visible { outline: 3px solid var(--carrot); outline-offset: 3px; }
+
+  /* Barra superior */
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .top.solid { background: rgba(14,11,9,.92); backdrop-filter: blur(12px); border-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 22px; height: 72px; }
+  .top .logo img { height: 30px; width: auto; }
+  .nav { display: flex; gap: 22px; margin-left: auto; }
+  .nav a { font-family: var(--fm); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .nav a:hover { color: var(--cream); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang button { background: none; border: 0; cursor: pointer; padding: 6px 12px; border-radius: 999px; font-family: var(--fm); font-size: 12px; font-weight: 700; color: var(--mute); }
+  html[lang="es"] .lang [data-l="es"], html[lang="en"] .lang [data-l="en"] { background: var(--cream); color: var(--ink); }
+  .top .btn { min-height: 40px; padding: 0 18px; font-size: 12px; }
+  .burger { display: none; background: none; border: 1px solid var(--line); border-radius: 999px; width: 42px; height: 42px; cursor: pointer; }
+  .burger span { display: block; width: 16px; height: 2px; background: var(--cream); margin: 4px auto; }
+  @media (max-width: 980px) {
+    .nav { position: fixed; inset: 72px 0 auto; flex-direction: column; gap: 0; background: var(--ink); border-bottom: 1px solid var(--line); padding: 8px 20px 18px; display: none; }
+    .nav.open { display: flex; }
+    .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .burger { display: block; }
+    .lang { margin-left: auto; }
+    .top .btn { display: none; }
+  }
+
+  /* Hero */
+  .hero { min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 64px; overflow: hidden; }
+  .hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,11,9,.55) 0%, rgba(14,11,9,.25) 40%, rgba(14,11,9,.92) 100%), linear-gradient(90deg, rgba(14,11,9,.75), transparent 70%); }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero h1 { font-size: clamp(50px, 9vw, 132px); margin: 18px 0 22px; }
+  .hero h1 em { font-style: normal; color: var(--carrot); }
+  .hero .lead { color: #E6DCCD; }
+  .hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14,11,9,.5); font-family: var(--fm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #E6DCCD; }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+
+  /* Ruta */
+  .route { background: var(--red); padding: 22px 0; }
+  .route ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .route li { display: flex; align-items: center; gap: 14px; }
+  .route li + li::before { content: "→"; font-family: var(--fd); font-size: 28px; font-weight: 800; opacity: .7; margin-right: 6px; }
+  .route b { display: block; font-family: var(--fd); font-size: clamp(18px, 2.2vw, 26px); text-transform: uppercase; line-height: 1.05; }
+  .route span { font-family: var(--fm); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+  @media (max-width: 720px) {
+    .route ol { grid-template-columns: 1fr; }
+    .route li + li::before { content: "↓"; }
+  }
+
+  /* Empresa */
+  .about { background: var(--cream); color: var(--ink); }
+  .about .lead { color: #4A4036; }
+  .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .about-photo { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 30px 60px rgba(14,11,9,.25); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about-photo .tagline { position: absolute; left: 16px; bottom: 16px; background: var(--red); color: #fff; padding: 8px 14px; border-radius: 8px; font-family: var(--fm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 36px; border-top: 1px solid rgba(14,11,9,.15); }
+  .stats div { padding: 20px 14px 0 0; }
+  .stats b { display: block; font-family: var(--fd); font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--red); }
+  .stats span { font-family: var(--fm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #5C5146; }
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo { aspect-ratio: 4/3; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Calibres */
+  .cal-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; margin-top: 40px; }
+  .cal-tabs { display: flex; flex-direction: column; gap: 8px; }
+  .cal-tab { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px 18px; background: var(--ink2); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .cal-tab .n { font-family: var(--fm); font-size: 12px; color: var(--mute); }
+  .cal-tab b { font-family: var(--fd); font-size: 20px; text-transform: uppercase; flex: 1; }
+  .cal-tab .sel { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: transparent; }
+  .cal-tab.in-quote .sel { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .cal-tab[aria-selected="true"] { border-color: var(--carrot); background: #221810; }
+  .cal-panel { background: var(--ink2); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(22px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; min-height: 420px; }
+  .cal-img { background: #000; border-radius: 14px; aspect-ratio: 1; display: grid; place-items: center; padding: 18px; }
+  .cal-img img { max-height: 100%; width: auto; transition: transform .5s; }
+  .cal-panel:hover .cal-img img { transform: scale(1.05) rotate(-2deg); }
+  .cal-panel .pill { display: inline-block; background: var(--carrot); color: var(--ink); font-family: var(--fm); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .cal-panel h3 { font-size: clamp(34px, 4vw, 54px); margin-bottom: 14px; }
+  .cal-panel p { color: var(--mute); }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 22px 0; }
+  .specs div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .specs span { display: block; font-family: var(--fm); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .specs b { font-family: var(--fd); font-size: 20px; }
+  @media (max-width: 900px) {
+    .cal-grid { grid-template-columns: 1fr; }
+    .cal-tabs { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .cal-tab { flex: none; scroll-snap-align: start; padding: 12px 14px; }
+    .cal-tab b { font-size: 16px; }
+    .cal-panel { grid-template-columns: 1fr; min-height: 0; }
+    .cal-img { aspect-ratio: 16/10; }
+  }
+
+  /* Proceso */
+  .process { background: var(--ink2); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 40px; counter-reset: s; }
+  .step { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 3/4.4; background: #000; }
+  .step img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: transform .6s, opacity .3s; }
+  .step:hover img { transform: scale(1.06); opacity: .55; }
+  .step .txt { position: absolute; inset: auto 0 0; padding: 18px; background: linear-gradient(transparent, rgba(14,11,9,.95) 45%); }
+  .step .k { font-family: var(--fm); font-size: 11px; letter-spacing: .14em; color: var(--carrot); }
+  .step h3 { font-size: 22px; margin: 6px 0 8px; }
+  .step p { font-size: 14px; color: #D7CCBD; line-height: 1.45; }
+  @media (max-width: 1000px) {
+    .steps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .step { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; }
+  }
+
+  /* USA */
+  .usa { overflow: hidden; }
+  .usa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .usa-card { background: linear-gradient(140deg, #1D1510, #120E0B); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 3vw, 38px); }
+  .usa-card .flag { font-family: var(--fm); font-size: 12px; letter-spacing: .14em; color: var(--carrot); text-transform: uppercase; }
+  .usa-card h3 { font-size: clamp(30px, 3.4vw, 44px); margin: 10px 0 12px; }
+  .usa-card address { font-style: normal; color: var(--mute); margin-bottom: 20px; }
+  .usa-card .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .how { list-style: none; display: grid; gap: 14px; margin-top: 26px; counter-reset: h; }
+  .how li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; counter-increment: h; }
+  .how li::before { content: counter(h); width: 46px; height: 46px; border-radius: 50%; background: var(--carrot); color: var(--ink); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 20px; }
+  .how b { display: block; font-size: 18px; }
+  .how span { color: var(--mute); font-size: 15px; }
+  @media (max-width: 860px) { .usa-grid { grid-template-columns: 1fr; } }
+
+  /* Respaldos */
+  .trust { background: var(--red); padding: 48px 0; }
+  .trust .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
+  .trust .t { font-family: var(--fd); font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; text-transform: uppercase; line-height: 1.05; max-width: 420px; }
+  .cert { display: flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); border-radius: 14px; padding: 12px 18px; }
+  .cert img { height: 34px; width: auto; }
+  .cert .bb { font-family: var(--fd); font-weight: 800; font-size: 20px; color: #0B4EA2; line-height: 1; }
+  .cert .bb small { display: block; font-family: var(--fm); font-size: 10px; letter-spacing: .12em; color: #333; font-weight: 400; margin-top: 3px; }
+  .cert span.d { font-size: 13px; color: #444; max-width: 190px; line-height: 1.3; }
+
+  /* Cotizador */
+  .quote { background: var(--carrot); color: var(--ink); }
+  .quote .eyebrow { color: var(--ink); }
+  .quote .lead { color: #3B2716; }
+  .q-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .q-form { background: var(--ink); color: var(--cream); border-radius: 22px; padding: clamp(22px, 3vw, 34px); display: grid; gap: 18px; }
+  .q-form label, .q-form .lbl { display: block; font-family: var(--fm); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--ink2); border-radius: 999px; padding: 9px 14px; cursor: pointer; font-size: 14px; font-weight: 500; }
+  .chip[aria-pressed="true"] { background: var(--carrot); border-color: var(--carrot); color: var(--ink); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .q-form input, .q-form select, .q-form textarea { width: 100%; background: var(--ink2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 16px; }
+  .q-form textarea { min-height: 84px; resize: vertical; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button { border: 1px solid var(--line); background: var(--ink2); border-radius: 12px; padding: 12px; cursor: pointer; font-weight: 700; }
+  .seg button[aria-pressed="true"] { border-color: var(--carrot); color: var(--carrot); }
+  .q-sum { background: var(--ink2); border: 1px dashed rgba(255,122,26,.5); border-radius: 14px; padding: 14px 16px; font-size: 14px; color: #E6DCCD; white-space: pre-line; }
+  .q-err { color: #FF9B8E; font-size: 14px; min-height: 1px; }
+  .q-side ul { list-style: none; margin-top: 26px; display: grid; gap: 12px; }
+  .q-side li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+  .q-side li::before { content: "✓"; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--carrot); display: grid; place-items: center; font-size: 14px; }
+  @media (max-width: 900px) { .q-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+  /* Galería */
+  .gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 12px; margin-top: 40px; }
+  .gal button { position: relative; border: 0; padding: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: #000; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .gal button:hover img { transform: scale(1.06); }
+  .gal .cap { position: absolute; left: 10px; bottom: 10px; background: rgba(14,11,9,.8); padding: 5px 10px; border-radius: 8px; font-family: var(--fm); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .gal .w2 { grid-column: span 2; } .gal .h2 { grid-row: span 2; }
+  @media (max-width: 860px) { .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; } }
+  .lb { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.92); display: none; place-items: center; padding: 20px; }
+  .lb.open { display: grid; }
+  .lb img { max-height: 86vh; border-radius: 12px; }
+  .lb p { text-align: center; margin-top: 12px; font-family: var(--fm); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .lb .x { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--ink); cursor: pointer; font-size: 18px; }
+
+  /* Sedes */
+  .sedes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+  .sede { background: var(--ink2); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .sede .n { position: absolute; top: 18px; right: 22px; font-family: var(--fd); font-size: 44px; font-weight: 800; color: rgba(246,239,227,.07); }
+  .sede .k { font-family: var(--fm); font-size: 11px; letter-spacing: .14em; color: var(--carrot); text-transform: uppercase; }
+  .sede h3 { font-size: 26px; }
+  .sede address { font-style: normal; color: var(--mute); font-size: 15px; flex: 1; }
+  .sede .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .sede .acts a { font-family: var(--fm); font-size: 12px; letter-spacing: .06em; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; }
+  .sede .acts a:hover { border-color: var(--carrot); color: var(--carrot); }
+  @media (max-width: 860px) { .sedes { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 880px; margin-top: 36px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 22px 44px 22px 0; font-weight: 700; font-size: 18px; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font-size: 28px; color: var(--carrot); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { color: var(--mute); padding: 0 0 22px; max-width: 760px; }
+
+  /* Pie */
+  footer { border-top: 1px solid var(--line); padding: 56px 0 36px; }
+  .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  .f-grid img.l { height: 34px; width: auto; margin-bottom: 14px; }
+  .f-grid p, .f-grid a { color: var(--mute); font-size: 15px; }
+  .f-grid h4 { font-family: var(--fm); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--carrot); margin-bottom: 12px; }
+  .f-grid ul { list-style: none; display: grid; gap: 8px; }
+  .f-grid a:hover { color: var(--cream); }
+  .mascot { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .mascot img { width: 96px; height: auto; }
+  .mascot span { font-family: var(--fm); font-size: 11px; color: var(--mute); letter-spacing: .06em; }
+  .f-bot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: var(--fm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .f-bot a { color: var(--carrot); }
+  @media (max-width: 760px) { .f-grid { grid-template-columns: 1fr; } }
+
+  /* WhatsApp flotante */
+  .wa-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: transform .2s; }
+  .wa-fab:hover { transform: scale(1.08); }
+  .wa-fab svg { width: 30px; height: 30px; fill: #fff; }
+
+  /* Aparición al hacer scroll */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    .hero video { display: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="ZANA-GESS"><img src="/zanagess/logo-zanagess.png" alt="ZANA-GESS" width="178" height="30"></a>
+    <nav class="nav" id="nav">
+      <a href="#calibres"><span class="es">Calibres</span><span class="en">Sizes</span></a>
+      <a href="#proceso"><span class="es">Proceso</span><span class="en">Process</span></a>
+      <a href="#usa"><span class="es">Compra en USA</span><span class="en">Buy in the US</span></a>
+      <a href="#galeria"><span class="es">Galería</span><span class="en">Gallery</span></a>
+      <a href="#sedes"><span class="es">Sedes</span><span class="en">Locations</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-l="es" lang="es">ES</button>
+      <button type="button" data-l="en" lang="en">EN</button>
+    </div>
+    <a class="btn btn-r" href="#cotiza"><span class="es">Cotizar</span><span class="en">Get a quote</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <img class="poster" src="/zanagess/hero-poster.webp" alt="" fetchpriority="high">
+    <video id="heroVideo" muted loop playsinline preload="none" poster="/zanagess/hero-poster.webp" aria-hidden="true">
+      <source src="/zanagess/hero.mp4" type="video/mp4">
+    </video>
+    <div class="wrap">
+      <span class="eyebrow"><span class="es">100% mexicana · Huamantla, Tlaxcala</span><span class="en">100% Mexican · Huamantla, Tlaxcala</span></span>
+      <h1>
+        <span class="es">Zanahoria<br>mexicana,<br><em>por calibre.</em></span>
+        <span class="en">Mexican<br>carrots,<br><em>sorted by size.</em></span>
+      </h1>
+      <p class="lead">
+        <span class="es">Cultivamos, seleccionamos y envasamos zanahoria de máxima calidad. Venta directa en la Central de Abastos CDMX y distribución a Estados Unidos desde McAllen, Texas.</span>
+        <span class="en">We grow, grade and pack top-quality carrots. Direct sales at Mexico City's Central de Abastos and distribution into the United States from McAllen, Texas.</span>
+      </p>
+      <div class="btns">
+        <a class="btn btn-o" href="#cotiza"><span class="es">Cotiza tu pedido</span><span class="en">Request a quote</span></a>
+        <a class="btn btn-g" href="#calibres"><span class="es">Ver los 6 calibres</span><span class="en">See the 6 sizes</span></a>
+      </div>
+      <div class="badges">
+        <span class="badge"><i></i><span class="es">Certificación PrimusGFS</span><span class="en">PrimusGFS certified</span></span>
+        <span class="badge"><i></i><span class="es">Respaldo Blue Book Services</span><span class="en">Blue Book Services member</span></span>
+        <span class="badge"><i></i><span class="es">México + Texas</span><span class="en">Mexico + Texas</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTA -->
+  <div class="route">
+    <div class="wrap">
+      <ol>
+        <li><div><span class="es">Cultivo y planta</span><span class="en">Farm &amp; packing plant</span><b>Huamantla, TLX</b></div></li>
+        <li><div><span class="es">Venta directa</span><span class="en">Direct sales</span><b>Central de Abastos CDMX</b></div></li>
+        <li><div><span class="es">Distribución USA</span><span class="en">US distribution</span><b>McAllen, Texas</b></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- EMPRESA -->
+  <section class="about" id="empresa">
+    <div class="wrap about-grid">
+      <div class="rv">
+        <span class="eyebrow" style="color:var(--red)"><span class="es">Nuestra empresa</span><span class="en">Who we are</span></span>
+        <h2><span class="es">Del surco a tu mesa, sin perder frescura</span><span class="en">From the field to your table, still fresh</span></h2>
+        <p class="lead">
+          <span class="es">Somos una empresa 100% mexicana dedicada a la producción, selección, envasado y distribución de zanahoria. El nombre ZANA-GESS une <i>zanahoria</i> con las iniciales de su fundador.</span>
+          <span class="en">We are a 100% Mexican company that grows, grades, packs and distributes carrots. The name ZANA-GESS joins <i>zanahoria</i> (Spanish for carrot) with our founder's initials.</span>
+        </p>
+        <p class="lead" style="margin-top:14px">
+          <span class="es">Tenemos áreas propias de cultivo, planta de selección y envasado, un stand en la Central de Abastos de la Ciudad de México y un punto de distribución en McAllen, Texas.</span>
+          <span class="en">We run our own fields, a grading and packing plant, a stand at Mexico City's Central de Abastos wholesale market and a distribution point in McAllen, Texas.</span>
+        </p>
+        <div class="stats">
+          <div><b>3</b><span class="es">Sedes operativas</span><span class="en">Locations</span></div>
+          <div><b>6</b><span class="es">Calibres</span><span class="en">Carrot sizes</span></div>
+          <div><b>2</b><span class="es">Respaldos</span><span class="en">Credentials</span></div>
+          <div><b>100%</b><span class="es">Mexicana</span><span class="en">Mexican grown</span></div>
+        </div>
+      </div>
+      <div class="about-photo rv">
+        <img src="/zanagess/farmer-hands.webp" alt="Manos sosteniendo un manojo de zanahorias recién cosechadas" loading="lazy">
+        <span class="tagline"><span class="es">Satisfacción del cliente, nuestro objetivo</span><span class="en">Customer satisfaction comes first</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALIBRES -->
+  <section id="calibres">
+    <div class="wrap">
+      <span class="eyebrow"><span class="es">Catálogo</span><span class="en">Catalog</span></span>
+      <h2><span class="es">Seis calibres, una misma calidad</span><span class="en">Six sizes, one quality standard</span></h2>
+      <p class="lead"><span class="es">Elige un calibre para ver sus medidas y agrégalo a tu cotización con un toque.</span><span class="en">Pick a size to see its specs and add it to your quote with one tap.</span></p>
+      <div class="cal-grid rv">
+        <div class="cal-tabs" role="tablist" id="calTabs" aria-label="Calibres"></div>
+        <div class="cal-panel" id="calPanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="process" id="proceso">
+    <div class="wrap">
+      <span class="eyebrow"><span class="es">Nuestro proceso</span><span class="en">Our process</span></span>
+      <h2><span class="es">Cinco pasos con trazabilidad</span><span class="en">Five steps, fully traceable</span></h2>
+      <div class="steps">
+        <article class="step"><img src="/zanagess/field-aerial.webp" alt="" loading="lazy"><div class="txt"><span class="k">01 / 05</span><h3><span class="es">Siembra</span><span class="en">Planting</span></h3><p><span class="es">Cultivo en tierras propias de Huamantla con semilla seleccionada para calibre, color y dulzor parejos.</span><span class="en">Grown on our own land in Huamantla from selected seed for even size, color and sweetness.</span></p></div></article>
+        <article class="step"><img src="/zanagess/proc-2.webp" alt="" loading="lazy"><div class="txt"><span class="k">02 / 05</span><h3><span class="es">Cosecha</span><span class="en">Harvest</span></h3><p><span class="es">Recolección en su punto óptimo para conservar la frescura desde el campo.</span><span class="en">Harvested at peak maturity to keep freshness from the field.</span></p></div></article>
+        <article class="step"><img src="/zanagess/proc-3.webp" alt="" loading="lazy"><div class="txt"><span class="k">03 / 05</span><h3><span class="es">Lavado y selección</span><span class="en">Washing &amp; grading</span></h3><p><span class="es">Lavado y pulido industrial, y selección en banda para separar cada calibre.</span><span class="en">Industrial washing and polishing, then belt grading to separate each size.</span></p></div></article>
+        <article class="step"><img src="/zanagess/proc-1.webp" alt="" loading="lazy"><div class="txt"><span class="k">04 / 05</span><h3><span class="es">Envasado</span><span class="en">Packing</span></h3><p><span class="es">Empaque por calibre y presentación, listo para mayoreo con trazabilidad.</span><span class="en">Packed by size and presentation, wholesale-ready and traceable.</span></p></div></article>
+        <article class="step"><img src="/zanagess/proc-6.webp" alt="" loading="lazy"><div class="txt"><span class="k">05 / 05</span><h3><span class="es">Distribución</span><span class="en">Distribution</span></h3><p><span class="es">Venta directa en la Central de Abastos CDMX y logística hacia McAllen, Texas.</span><span class="en">Direct sales in Mexico City and logistics to McAllen, Texas.</span></p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPALDOS -->
+  <div class="trust">
+    <div class="wrap">
+      <p class="t"><span class="es">Inocuidad y confianza comercial, verificadas</span><span class="en">Food safety and trade trust, verified</span></p>
+      <div class="cert"><img src="/zanagess/cert-primusgfs.png" alt="PrimusGFS" width="80" height="34"><span class="d"><span class="es">Certificación de inocuidad alimentaria</span><span class="en">Food safety certification</span></span></div>
+      <div class="cert"><span class="bb">Blue Book<small>SERVICES</small></span><span class="d"><span class="es">Referencia de crédito y comercio en productos frescos</span><span class="en">Produce industry credit &amp; trade reference</span></span></div>
+    </div>
+  </div>
+
+  <!-- USA -->
+  <section class="usa" id="usa">
+    <div class="wrap usa-grid">
+      <div class="rv">
+        <span class="eyebrow"><span class="es">Compradores en Estados Unidos</span><span class="en">US buyers</span></span>
+        <h2><span class="es">Zanahoria mexicana, con punto en Texas</span><span class="en">Mexican carrots with a Texas base</span></h2>
+        <p class="lead"><span class="es">Distribuidores, retail y food service en Estados Unidos pueden cotizar en inglés y coordinar con nuestro equipo en McAllen.</span><span class="en">US distributors, retailers and food service buyers can quote in English and work with our team in McAllen.</span></p>
+        <ol class="how">
+          <li><div><b><span class="es">Dinos calibre, volumen y ciudad</span><span class="en">Tell us size, volume and city</span></b><span><span class="es">Con el cotizador de abajo o por teléfono.</span><span class="en">Use the quote builder below or call us.</span></span></div></li>
+          <li><div><b><span class="es">Te confirmamos precio y disponibilidad</span><span class="en">We confirm price and availability</span></b><span><span class="es">Respuesta en horario laboral.</span><span class="en">We reply during business hours.</span></span></div></li>
+          <li><div><b><span class="es">Coordinamos la logística desde McAllen</span><span class="en">We coordinate logistics from McAllen</span></b><span><span class="es">Punto de distribución transfronteriza.</span><span class="en">Our cross-border distribution point.</span></span></div></li>
+        </ol>
+      </div>
+      <div class="usa-card rv">
+        <span class="flag">USA · <span class="es">Distribución</span><span class="en">Distribution</span></span>
+        <h3>McAllen, Texas</h3>
+        <address>2101 W Military Hwy J-1, J-2<br>McAllen, TX 78503</address>
+        <div class="btns">
+          <a class="btn btn-o" href="tel:+19566275860">☏ (956) 627-5860</a>
+          <a class="btn btn-g" href="#cotiza" data-dest="usa"><span class="es">Cotizar para USA</span><span class="en">Quote for the US</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTIZADOR -->
+  <section class="quote" id="cotiza">
+    <div class="wrap q-grid">
+      <div class="q-side rv">
+        <span class="eyebrow"><span class="es">Cotiza ahora</span><span class="en">Get a quote</span></span>
+        <h2><span class="es">Arma tu pedido en un minuto</span><span class="en">Build your order in a minute</span></h2>
+        <p class="lead"><span class="es">Elige calibres, volumen y destino. El mensaje llega por WhatsApp a ventas, ya redactado y en tu idioma.</span><span class="en">Choose sizes, volume and destination. Your message goes to our sales team on WhatsApp, already written in your language.</span></p>
+        <ul>
+          <li><span class="es">Mayoreo, retail, food service e industria</span><span class="en">Wholesale, retail, food service and industry</span></li>
+          <li><span class="es">Entregas en México y Estados Unidos</span><span class="en">Mexico and United States</span></li>
+          <li><span class="es">Atención en español e inglés</span><span class="en">Service in Spanish and English</span></li>
+        </ul>
+      </div>
+      <form class="q-form rv" id="qForm" novalidate>
+        <div>
+          <span class="lbl"><span class="es">Calibres</span><span class="en">Sizes</span></span>
+          <div class="chips" id="qCal"></div>
+        </div>
+        <div class="row2">
+          <div><label for="qVol"><span class="es">Volumen</span><span class="en">Volume</span></label><input id="qVol" type="number" min="1" inputmode="numeric" data-ph-es="Ej. 5" data-ph-en="e.g. 5"></div>
+          <div><label for="qUnit"><span class="es">Unidad</span><span class="en">Unit</span></label>
+            <select id="qUnit">
+              <option value="ton" data-es="toneladas" data-en="tons">toneladas</option>
+              <option value="pallet" data-es="pallets" data-en="pallets">pallets</option>
+              <option value="kg" data-es="kg" data-en="kg">kg</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <span class="lbl"><span class="es">Destino</span><span class="en">Destination</span></span>
+          <div class="seg" id="qDest">
+            <button type="button" data-v="mx" aria-pressed="true">🇲🇽 <span class="es">México</span><span class="en">Mexico</span></button>
+            <button type="button" data-v="usa" aria-pressed="false">🇺🇸 <span class="es">Estados Unidos</span><span class="en">United States</span></button>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label for="qCity"><span class="es">Ciudad</span><span class="en">City</span></label><input id="qCity" type="text" autocomplete="address-level2" data-ph-es="Ej. Monterrey" data-ph-en="e.g. Houston"></div>
+          <div><label for="qType"><span class="es">Tipo de cliente</span><span class="en">Buyer type</span></label>
+            <select id="qType">
+              <option value="w" data-es="Mayoreo" data-en="Wholesale">Mayoreo</option>
+              <option value="r" data-es="Retail / supermercado" data-en="Retail / grocery">Retail / supermercado</option>
+              <option value="f" data-es="Food service" data-en="Food service">Food service</option>
+              <option value="i" data-es="Industria / proceso" data-en="Industry / processing">Industria / proceso</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label for="qName"><span class="es">Nombre</span><span class="en">Name</span></label><input id="qName" type="text" autocomplete="name"></div>
+          <div><label for="qCo"><span class="es">Empresa</span><span class="en">Company</span></label><input id="qCo" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="q-sum" id="qSum" aria-live="polite"></div>
+        <p class="q-err" id="qErr" role="alert"></p>
+        <button class="btn btn-r" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          <span class="es">Enviar por WhatsApp</span><span class="en">Send on WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="wrap">
+      <span class="eyebrow"><span class="es">Nuestra planta</span><span class="en">Inside our plant</span></span>
+      <h2><span class="es">Del surco a la banda</span><span class="en">From the row to the line</span></h2>
+      <div class="gal" id="gal">
+        <button type="button" class="w2 h2" data-es="Cultivo en Huamantla" data-en="Our fields in Huamantla"><img src="/zanagess/field-aerial.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" data-es="Selección en banda" data-en="Belt grading"><img src="/zanagess/proc-3.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" data-es="Pallet listo para embarque" data-en="Pallet ready to ship"><img src="/zanagess/proc-1.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" data-es="Lavado y pulido" data-en="Washing and polishing"><img src="/zanagess/proc-4.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" data-es="Zanahoria seleccionada" data-en="Graded carrots"><img src="/zanagess/carrots-premium.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" class="w2" data-es="Nuestra planta" data-en="Our plant"><img src="/zanagess/proc-5.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" data-es="Cosecha fresca" data-en="Fresh harvest"><img src="/zanagess/carrot-hero-cut.webp" alt="" loading="lazy"><span class="cap"></span></button>
+        <button type="button" data-es="Producto terminado" data-en="Finished product"><img src="/zanagess/carrots-pile.webp" alt="" loading="lazy"><span class="cap"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEDES -->
+  <section id="sedes" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow"><span class="es">Dónde estamos</span><span class="en">Where we are</span></span>
+      <h2><span class="es">Tres sedes, una cadena de frescura</span><span class="en">Three locations, one fresh chain</span></h2>
+      <div class="sedes">
+        <article class="sede rv">
+          <span class="n">01</span>
+          <span class="k"><span class="es">México · Planta</span><span class="en">Mexico · Plant</span></span>
+          <h3>Huamantla, Tlaxcala</h3>
+          <address>Parcela #15 ZIP 12, Col. El Valle, Huamantla, Tlax. C.P. 90515</address>
+          <div class="acts"><a href="tel:+522471743032">☏ 247 174 3032</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Parcela%2015%20Col.%20El%20Valle%2C%20Huamantla%2C%20Tlaxcala%2090515"><span class="es">Ver mapa</span><span class="en">Map</span></a></div>
+        </article>
+        <article class="sede rv">
+          <span class="n">02</span>
+          <span class="k"><span class="es">México · Venta directa</span><span class="en">Mexico · Direct sales</span></span>
+          <h3><span class="es">Ciudad de México</span><span class="en">Mexico City</span></h3>
+          <address>Central de Abastos, Bodega I-73 Local 55, CDMX</address>
+          <div class="acts"><a href="tel:+525556008394">☏ 55 5600 8394</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Central%20de%20Abastos%20Bodega%20I-73%20CDMX"><span class="es">Ver mapa</span><span class="en">Map</span></a></div>
+        </article>
+        <article class="sede rv">
+          <span class="n">03</span>
+          <span class="k"><span class="es">USA · Distribución</span><span class="en">USA · Distribution</span></span>
+          <h3>McAllen, Texas</h3>
+          <address>2101 W Military Hwy J-1, J-2, McAllen, TX 78503</address>
+          <div class="acts"><a href="tel:+19566275860">☏ (956) 627-5860</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=2101%20W%20Military%20Hwy%2C%20McAllen%2C%20TX%2078503"><span class="es">Ver mapa</span><span class="en">Map</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow"><span class="es">Preguntas frecuentes</span><span class="en">FAQ</span></span>
+      <h2><span class="es">Lo que más nos preguntan</span><span class="en">What buyers ask us</span></h2>
+      <div class="faq">
+        <details><summary><span class="es">¿Qué calibres manejan?</span><span class="en">Which carrot sizes do you offer?</span></summary>
+          <p><span class="es">Seis: Medianas (12–17 cm de largo), Leñas (grande y grueso), Perica (forma curva), Polvo chico, Polvo grande y Quebradas. Cada grado se selecciona por tamaño, grosor y forma.</span><span class="en">Six: Medianas (medium, 12–17 cm long), Leñas (large and thick), Perica (curved), Polvo chico (small), Polvo grande (intermediate) and Quebradas (broken pieces). Each grade is sorted by length, thickness and shape.</span></p></details>
+        <details><summary><span class="es">¿Distribuyen a Estados Unidos?</span><span class="en">Do you ship to the United States?</span></summary>
+          <p><span class="es">Sí. Además de la distribución en México, contamos con un punto en McAllen, Texas, para distribución transfronteriza.</span><span class="en">Yes. Besides distribution in Mexico, we run a cross-border distribution point in McAllen, Texas.</span></p></details>
+        <details><summary><span class="es">¿Qué certificaciones tienen?</span><span class="en">What certifications do you hold?</span></summary>
+          <p><span class="es">Certificación PrimusGFS y respaldo de Blue Book Services, que avalan la inocuidad y la calidad en el manejo de la zanahoria.</span><span class="en">PrimusGFS certification and Blue Book Services membership, backing our food safety and handling quality.</span></p></details>
+        <details><summary><span class="es">¿Cómo cotizo?</span><span class="en">How do I get a quote?</span></summary>
+          <p><span class="es">Con el cotizador de esta página o por WhatsApp al 55 5600 8394. Indica calibre, volumen y ciudad y te respondemos con precio y disponibilidad.</span><span class="en">Use the quote builder on this page, message us on WhatsApp at +52 55 5600 8394, or call McAllen at (956) 627-5860. Tell us size, volume and city and we'll reply with price and availability.</span></p></details>
+        <details><summary><span class="es">¿Dónde están?</span><span class="en">Where are you located?</span></summary>
+          <p><span class="es">Planta y cultivo en Huamantla, Tlaxcala; venta directa en la Central de Abastos CDMX (Bodega I-73, Local 55); y distribución en McAllen, Texas.</span><span class="en">Farm and plant in Huamantla, Tlaxcala; direct sales at Mexico City's Central de Abastos (Bodega I-73, Local 55); and distribution in McAllen, Texas.</span></p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <img class="l" src="/zanagess/logo-zanagess.png" alt="ZANA-GESS" width="202" height="34">
+        <p><span class="es">Procesadora y distribuidora 100% mexicana de zanahoria de alta calidad.</span><span class="en">100% Mexican grower, packer and distributor of high-quality carrots.</span></p>
+        <div class="mascot"><img src="/zanagess/mascota-conejo.png" alt="" width="96" height="62"><span><span class="es">Calidad que se nota desde el primer bocado</span><span class="en">Quality you can taste from the first bite</span></span></div>
+      </div>
+      <div>
+        <h4><span class="es">Navegación</span><span class="en">Explore</span></h4>
+        <ul>
+          <li><a href="#calibres"><span class="es">Calibres</span><span class="en">Sizes</span></a></li>
+          <li><a href="#proceso"><span class="es">Proceso</span><span class="en">Process</span></a></li>
+          <li><a href="#usa"><span class="es">Compra en USA</span><span class="en">Buy in the US</span></a></li>
+          <li><a href="#cotiza"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="es">Contacto</span><span class="en">Contact</span></h4>
+        <ul>
+          <li><a href="mailto:zanagessventas@gmail.com">zanagessventas@gmail.com</a></li>
+          <li><a href="tel:+525556008394">CDMX · 55 5600 8394</a></li>
+          <li><a href="tel:+19566275860">McAllen · (956) 627-5860</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100015157338808" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/channel/UCbPKaoc5s9_I5_woqIf5otw" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 ZANA-GESS</span>
+      <span><span class="es">Sitio demo por</span><span class="en">Demo site by</span> <a href="https://www.pgestrategias.com" target="_blank" rel="noopener">PG Estrategias</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
+  <button class="x" type="button" id="lbX" aria-label="Cerrar">✕</button>
+  <figure><img id="lbImg" src="" alt=""><p id="lbCap"></p></figure>
+</div>
+
+<script>
+(function () {
+  var WA_NUM = "525556008394";
+  var html = document.documentElement;
+  function L() { return html.lang === "en" ? "en" : "es"; }
+
+  // Calibres, con los datos publicados por ZANA-GESS.
+  var CAL = [
+    { id: "medianas", img: "prod-medianas", top: true,
+      name: { es: "Medianas", en: "Medianas" }, sub: { es: "", en: "Medium" },
+      txt: { es: "El calibre más comercializado en México por su tamaño exacto y textura. Su medida uniforme la hace ideal para mayoreo, retail y food service.",
+             en: "Mexico's best-selling size thanks to its consistent length and texture. Uniform sizing makes it ideal for wholesale, retail and food service." },
+      specs: [["Largo","Length","12–17 cm"],["Grosor","Thickness","2.5–3.5 cm"],["Uso","Use",{es:"Mayoreo / retail",en:"Wholesale / retail"}]] },
+    { id: "lenas", img: "prod-lenas",
+      name: { es: "Leñas", en: "Leñas" }, sub: { es: "", en: "Large" },
+      txt: { es: "Gran tamaño y grosor. Crecen con espacio entre planta y planta y con semilla seleccionada para mayor calibre. Ideales cuando se busca volumen y presencia.",
+             en: "Large and thick. Grown with extra spacing and selected seed for bigger size. Ideal when you need volume and shelf presence." },
+      specs: [["Calibre","Size","XL"],["Rendimiento","Yield",{es:"Alto",en:"High"}]] },
+    { id: "perica", img: "prod-perica",
+      name: { es: "Perica", en: "Perica" }, sub: { es: "", en: "Curved" },
+      txt: { es: "Forma curva que se da cuando la raíz encuentra piedras o tierra endurecida al crecer. Misma frescura, precio accesible.",
+             en: "A curved shape formed when the root meets stones or hard soil. Same freshness at a lower price." },
+      specs: [["Forma","Shape",{es:"Irregular",en:"Irregular"}],["Precio","Price",{es:"Accesible",en:"Value"}]] },
+    { id: "polvo-chico", img: "prod-polvo-chico",
+      name: { es: "Polvo chico", en: "Polvo chico" }, sub: { es: "", en: "Small" },
+      txt: { es: "Calibre reducido, tierno y parejo. Se obtiene con semilla para tamaño menor o cuando la zanahoria crece en espacios pequeños.",
+             en: "Small, tender and even. Grown from small-size seed or where carrots develop in tight spacing." },
+      specs: [["Calibre","Size",{es:"Chico",en:"Small"}],["Textura","Texture",{es:"Tierna",en:"Tender"}]] },
+    { id: "polvo-grande", img: "prod-polvo-grande",
+      name: { es: "Polvo grande", en: "Polvo grande" }, sub: { es: "", en: "Intermediate" },
+      txt: { es: "Punto intermedio entre la mediana y el polvo chico. Se cosecha antes de su término de crecimiento, con buen color y dulzor.",
+             en: "Between medium and small. Harvested before full growth, with good color and sweetness." },
+      specs: [["Calibre","Size",{es:"Intermedio",en:"Intermediate"}]] },
+    { id: "quebradas", img: "prod-quebradas",
+      name: { es: "Quebradas", en: "Quebradas" }, sub: { es: "", en: "Broken" },
+      txt: { es: "Piezas que se quiebran durante la limpieza, carga y descarga. Alta calidad en formato más pequeño, ideal para proceso e industria.",
+             en: "Pieces that break during washing and handling. High quality in a shorter format, ideal for processing and industry." },
+      specs: [["Piezas","Pieces",{es:"Cortas",en:"Short"}],["Calidad","Quality",{es:"Alta",en:"High"}]] }
+  ];
+  var picked = {};       // calibres en la cotización
+  var current = 0;
+  var dest = "mx";
+
+  function t(v) { return typeof v === "string" ? v : v[L()]; }
+  function nm(c) { var s = c.sub[L()]; return c.name[L()] + (s ? " · " + s : ""); }
+
+  var tabs = document.getElementById("calTabs");
+  var panel = document.getElementById("calPanel");
+  var qCal = document.getElementById("qCal");
+
+  function renderTabs() {
+    tabs.innerHTML = CAL.map(function (c, i) {
+      return '<button class="cal-tab' + (picked[c.id] ? " in-quote" : "") + '" role="tab" type="button" id="tab-' + c.id +
+        '" aria-selected="' + (i === current) + '" data-i="' + i + '"><span class="n">0' + (i + 1) +
+        '</span><b>' + c.name[L()] + '</b><span class="sel" aria-hidden="true">✓</span></button>';
+    }).join("");
+  }
+  function renderPanel() {
+    var c = CAL[current], l = L(), inq = !!picked[c.id];
+    panel.setAttribute("aria-labelledby", "tab-" + c.id);
+    panel.innerHTML =
+      '<div class="cal-img"><img src="/zanagess/' + c.img + '.webp" alt="' + (l === "en" ? "Carrots, size " : "Zanahorias calibre ") + c.name.es + '"></div>' +
+      '<div>' + (c.top ? '<span class="pill">' + (l === "en" ? "Best seller" : "Más vendida") + '</span>' : "") +
+      '<h3>' + c.name[l] + '</h3>' + (c.sub[l] ? '<p class="mono" style="margin:-6px 0 12px;color:var(--carrot)">' + c.sub[l] + '</p>' : "") +
+      '<p>' + c.txt[l] + '</p><div class="specs">' +
+      c.specs.map(function (s) { return '<div><span>' + (l === "en" ? s[1] : s[0]) + '</span><b>' + t(s[2]) + '</b></div>'; }).join("") +
+      '</div><button type="button" class="btn ' + (inq ? "btn-g" : "btn-o") + '" id="calAdd">' +
+      (inq ? (l === "en" ? "✓ In your quote · remove" : "✓ En tu cotización · quitar") : (l === "en" ? "+ Add to my quote" : "+ Agregar a mi cotización")) +
+      '</button></div>';
+  }
+  function renderChips() {
+    qCal.innerHTML = CAL.map(function (c) {
+      return '<button type="button" class="chip" data-id="' + c.id + '" aria-pressed="' + !!picked[c.id] + '">' + nm(c) + '</button>';
+    }).join("");
+  }
+  function renderAll() { renderTabs(); renderPanel(); renderChips(); summary(); }
+
+  tabs.addEventListener("click", function (e) {
+    var b = e.target.closest(".cal-tab"); if (!b) return;
+    current = +b.dataset.i; renderTabs(); renderPanel();
+  });
+  tabs.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    current = (current + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : CAL.length - 1)) % CAL.length;
+    renderTabs(); renderPanel(); tabs.children[current].focus();
+  });
+  panel.addEventListener("click", function (e) {
+    if (e.target.id !== "calAdd") return;
+    var id = CAL[current].id;
+    if (picked[id]) delete picked[id]; else picked[id] = true;
+    renderAll();
+    document.getElementById("calAdd").focus();
+  });
+  qCal.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var id = b.dataset.id;
+    if (picked[id]) delete picked[id]; else picked[id] = true;
+    renderAll();
+  });
+
+  // Destino
+  var destBox = document.getElementById("qDest");
+  function setDest(v) {
+    dest = v;
+    destBox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === v); });
+    summary();
+  }
+  destBox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setDest(b.dataset.v); });
+  document.querySelectorAll('[data-dest="usa"]').forEach(function (a) { a.addEventListener("click", function () { setDest("usa"); }); });
+
+  // Resumen y mensaje
+  var $ = function (id) { return document.getElementById(id); };
+  function optText(sel) { var o = sel.options[sel.selectedIndex]; return o.dataset[L()]; }
+  function message() {
+    var l = L(), cals = CAL.filter(function (c) { return picked[c.id]; }).map(nm);
+    var vol = $("qVol").value.trim(), unit = optText($("qUnit")), city = $("qCity").value.trim();
+    var name = $("qName").value.trim(), co = $("qCo").value.trim(), type = optText($("qType"));
+    var lines;
+    if (l === "en") {
+      lines = ["Hi ZANA-GESS, I'd like a quote:",
+        "• Sizes: " + (cals.join(", ") || "—"),
+        "• Volume: " + (vol ? vol + " " + unit : "—"),
+        "• Destination: " + (dest === "usa" ? "United States" : "Mexico") + (city ? " · " + city : ""),
+        "• Buyer type: " + type];
+      if (name || co) lines.push("• Contact: " + [name, co].filter(Boolean).join(" · "));
+    } else {
+      lines = ["Hola ZANA-GESS, quiero cotizar:",
+        "• Calibres: " + (cals.join(", ") || "—"),
+        "• Volumen: " + (vol ? vol + " " + unit : "—"),
+        "• Destino: " + (dest === "usa" ? "Estados Unidos" : "México") + (city ? " · " + city : ""),
+        "• Tipo de cliente: " + type];
+      if (name || co) lines.push("• Contacto: " + [name, co].filter(Boolean).join(" · "));
+    }
+    return lines.join("\n");
+  }
+  function summary() { $("qSum").textContent = message(); }
+  ["qVol", "qUnit", "qCity", "qType", "qName", "qCo"].forEach(function (id) {
+    $(id).addEventListener("input", summary); $(id).addEventListener("change", summary);
+  });
+  $("qForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var en = L() === "en";
+    if (!Object.keys(picked).length) { $("qErr").textContent = en ? "Pick at least one size." : "Elige al menos un calibre."; return; }
+    if (!$("qVol").value.trim()) { $("qErr").textContent = en ? "Add the volume you need." : "Indica el volumen que necesitas."; $("qVol").focus(); return; }
+    $("qErr").textContent = "";
+    window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(message()), "_blank", "noopener");
+  });
+
+  // WhatsApp flotante
+  function fab() {
+    $("waFab").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(L() === "en" ? "Hi ZANA-GESS, I'd like information about your carrots." : "Hola ZANA-GESS, quiero información de su zanahoria.");
+  }
+
+  // Galería
+  var gal = $("gal"), lb = $("lb");
+  function caps() { gal.querySelectorAll("button").forEach(function (b) { b.querySelector(".cap").textContent = b.dataset[L()]; b.setAttribute("aria-label", b.dataset[L()]); }); }
+  gal.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    $("lbImg").src = b.querySelector("img").src; $("lbImg").alt = b.dataset[L()]; $("lbCap").textContent = b.dataset[L()];
+    lb.classList.add("open"); $("lbX").focus(); lb._from = b;
+  });
+  function closeLb() { lb.classList.remove("open"); if (lb._from) lb._from.focus(); }
+  $("lbX").addEventListener("click", closeLb);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+
+  // Idioma
+  var META = {
+    es: { title: "ZANA-GESS · Zanahoria mexicana seleccionada por calibre" },
+    en: { title: "ZANA-GESS · Mexican carrots, sorted by size" }
+  };
+  function setLang(l) {
+    html.lang = l;
+    try { localStorage.setItem("zg-lang", l); } catch (e) {}
+    document.title = META[l].title;
+    document.querySelectorAll("[data-ph-es]").forEach(function (el) { el.placeholder = el.dataset["ph" + (l === "en" ? "En" : "Es")]; });
+    document.querySelectorAll("option[data-es]").forEach(function (o) { o.textContent = o.dataset[l]; });
+    $("burger").setAttribute("aria-label", l === "en" ? "Menu" : "Menú");
+    $("lbX").setAttribute("aria-label", l === "en" ? "Close" : "Cerrar");
+    var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
+    renderAll(); caps(); fab();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
+
+  // Menú móvil
+  var nav = $("nav"), burger = $("burger");
+  burger.addEventListener("click", function () { var o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+
+  // Barra sólida al hacer scroll
+  var top = $("top");
+  function onScroll() { top.classList.toggle("solid", scrollY > 40); }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Video del hero: solo si no se pidió movimiento reducido y no es conexión lenta
+  var v = $("heroVideo");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
+  if (!reduce && !slow) { v.preload = "auto"; v.play().catch(function () {}); }
+
+  // Aparición al hacer scroll
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: .12 });
+    document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  setLang(L());
+})();
+</script>
+</body>
+</html>
