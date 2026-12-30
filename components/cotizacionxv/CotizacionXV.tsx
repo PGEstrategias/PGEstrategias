@@ -83,7 +83,7 @@ export default function CotizacionXV({ c }: { c: Cotizacion }) {
           <table className={s.total}>
             <tbody>
               <tr><th>Paquete {c.nombre} para XV años</th><td>{pesos(c.precio)}</td></tr>
-              <tr><th>{c.invitacion.titulo}</th><td>{c.id === "eterna" ? "Incluida" : "Opcional"}</td></tr>
+              <tr><th>{c.invitacion.titulo}</th><td>Incluida</td></tr>
               <tr><th>IVA (16%)</th><td>{pesos(iva)}</td></tr>
               <tr><th>Total con IVA</th><td>{pesos(c.precio + iva)} <small>MXN</small></td></tr>
             </tbody>

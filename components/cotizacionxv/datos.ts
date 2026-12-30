@@ -1,6 +1,8 @@
 /* Cotizaciones de XV años de PG Event Films.
    Precios y entregables: los mismos de components/bodas/Pricing.tsx
    (Esencia y Eterna), con el lenguaje adaptado a una quinceañera.
+   Aquí la invitación Básica va de regalo en los dos paquetes (en la página
+   pública, Esencia solo tiene 50% de descuento).
    Si cambia un precio allá, cambia aquí. Precios en MXN, sin IVA. */
 
 export type Bloque = { titulo: string; cifra?: string; items: { t: string; d?: string; extra?: boolean }[] };
@@ -78,8 +80,8 @@ export const COTIZACIONES: Record<Cotizacion["id"], Cotizacion> = {
       },
     ],
     invitacion: {
-      titulo: "Invitación digital con 50% de descuento",
-      texto: "Al contratar Esencia. El paquete Básico baja de $2,999 a $1,499.50, sin IVA.",
+      titulo: "Invitación digital de regalo",
+      texto: "Paquete Básico, con valor de $2,999: página con fotos, historia, música, mapas y código de vestimenta; confirmaciones ordenadas en Excel y pase digital. Lista para enviarla por correo o WhatsApp.",
     },
   },
   eterna: {
@@ -144,5 +146,5 @@ export const COMPARATIVA: [string, string, string][] = [
   ["Cineminuto", "Hasta 120 seg", "Hasta 120 seg"],
   ["Fotografías", "400", "500"],
   ["Photobook impreso", "No incluido", "Incluido"],
-  ["Invitación digital Básica", "50% de descuento", "De regalo"],
+  ["Invitación digital Básica", "De regalo", "De regalo"],
 ];
